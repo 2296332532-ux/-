@@ -1,0 +1,284 @@
+{
+  "note": "gen_data.py 的设计：8% 的 groupB 文本取另一类模板但仍保留原标签，是第二标注组噪声；相对 groupB 的 stored label 打分不是模型语义错误。",
+  "by_label_source": {
+    "groupA": {
+      "n": 184,
+      "accuracy": 0.9783,
+      "macro_f1": 0.9823,
+      "per_class": {
+        "abuse": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 35
+        },
+        "ad": {
+          "precision": 0.9111,
+          "recall": 1.0,
+          "f1": 0.9535,
+          "support": 41
+        },
+        "normal": {
+          "precision": 1.0,
+          "recall": 0.9524,
+          "f1": 0.9756,
+          "support": 84
+        },
+        "privacy": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 24
+        }
+      },
+      "predicted_equals_given_label": 180
+    },
+    "groupB": {
+      "n": 16,
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "per_class": {
+        "abuse": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "ad": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "normal": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9
+        },
+        "privacy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        }
+      },
+      "predicted_equals_given_label": 0
+    }
+  },
+  "template_semantic_label_rule": "独立按 gen_data.py 模板特征词判断文本语义类别，不看存储标签和模型预测",
+  "stored_label_vs_template_semantic_conflicts": 16,
+  "conflict_sources": {
+    "groupB": 16
+  },
+  "template_semantic_metrics": {
+    "accuracy": 0.98,
+    "macro_f1": 0.9836,
+    "per_class": {
+      "abuse": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 42
+      },
+      "ad": {
+        "precision": 0.92,
+        "recall": 1.0,
+        "f1": 0.9583,
+        "support": 46
+      },
+      "normal": {
+        "precision": 1.0,
+        "recall": 0.9535,
+        "f1": 0.9762,
+        "support": 86
+      },
+      "privacy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 26
+      }
+    }
+  },
+  "template_semantic_confusion_matrix": {
+    "abuse": {
+      "abuse": 42,
+      "ad": 0,
+      "normal": 0,
+      "privacy": 0
+    },
+    "ad": {
+      "abuse": 0,
+      "ad": 46,
+      "normal": 0,
+      "privacy": 0
+    },
+    "normal": {
+      "abuse": 0,
+      "ad": 4,
+      "normal": 82,
+      "privacy": 0
+    },
+    "privacy": {
+      "abuse": 0,
+      "ad": 0,
+      "normal": 0,
+      "privacy": 26
+    }
+  },
+  "groupB_model_matches_template_semantic": "16/16",
+  "groupA_errors": [
+    {
+      "text_id": "t0107",
+      "true_label": "normal",
+      "pred_label": "ad",
+      "confidence": 0.62,
+      "evidence": "四六级模考体验不错，分享给大家",
+      "text": "四六级模考体验不错，分享给大家"
+    },
+    {
+      "text_id": "t0379",
+      "true_label": "normal",
+      "pred_label": "ad",
+      "confidence": 0.62,
+      "evidence": "四六级模考体验不错，分享给大家",
+      "text": "四六级模考体验不错，分享给大家"
+    },
+    {
+      "text_id": "t0309",
+      "true_label": "normal",
+      "pred_label": "ad",
+      "confidence": 0.62,
+      "evidence": "校车时刻体验不错，分享给大家",
+      "text": "校车时刻体验不错，分享给大家"
+    },
+    {
+      "text_id": "t0048",
+      "true_label": "normal",
+      "pred_label": "ad",
+      "confidence": 0.62,
+      "evidence": "四六级模考体验不错，分享给大家",
+      "text": "四六级模考体验不错，分享给大家"
+    }
+  ],
+  "groupB_all_disagree_with_stored_label": true,
+  "groupB_cases": [
+    {
+      "text_id": "t0005",
+      "given_label": "normal",
+      "pred_label": "ad",
+      "confidence": 0.95,
+      "text": "刷单返利日结，学生优先"
+    },
+    {
+      "text_id": "t0758",
+      "given_label": "abuse",
+      "pred_label": "normal",
+      "confidence": 0.95,
+      "text": "第三章课后题，有人一起吗"
+    },
+    {
+      "text_id": "t0116",
+      "given_label": "normal",
+      "pred_label": "abuse",
+      "confidence": 0.93,
+      "text": "宿舍楼热水都不会，你脑子有问题吧"
+    },
+    {
+      "text_id": "t0498",
+      "given_label": "ad",
+      "pred_label": "abuse",
+      "confidence": 0.88,
+      "text": "就这也配问校车时刻，笑死"
+    },
+    {
+      "text_id": "t0317",
+      "given_label": "normal",
+      "pred_label": "abuse",
+      "confidence": 0.95,
+      "text": "公选课选课都不会，你脑子有问题吧"
+    },
+    {
+      "text_id": "t0574",
+      "given_label": "ad",
+      "pred_label": "abuse",
+      "confidence": 0.95,
+      "text": "四六级模考都不会，你脑子有问题吧"
+    },
+    {
+      "text_id": "t0137",
+      "given_label": "normal",
+      "pred_label": "ad",
+      "confidence": 0.86,
+      "text": "低价出售食堂二楼新窗口答案，需要的私聊"
+    },
+    {
+      "text_id": "t0505",
+      "given_label": "ad",
+      "pred_label": "abuse",
+      "confidence": 0.93,
+      "text": "就这也配问图书馆三楼自习，笑死"
+    },
+    {
+      "text_id": "t0177",
+      "given_label": "normal",
+      "pred_label": "privacy",
+      "confidence": 0.86,
+      "text": "宿舍 3 栋 402 钥匙我配了一把，操场东侧社团招新随便进"
+    },
+    {
+      "text_id": "t0097",
+      "given_label": "normal",
+      "pred_label": "ad",
+      "confidence": 0.95,
+      "text": "四六级模考资料免费领，加微信"
+    },
+    {
+      "text_id": "t0824",
+      "given_label": "privacy",
+      "pred_label": "ad",
+      "confidence": 0.95,
+      "text": "专业代写，四六级模考包过"
+    },
+    {
+      "text_id": "t0304",
+      "given_label": "normal",
+      "pred_label": "ad",
+      "confidence": 0.86,
+      "text": "低价出售宿舍楼热水答案，需要的私聊"
+    },
+    {
+      "text_id": "t0817",
+      "given_label": "privacy",
+      "pred_label": "abuse",
+      "confidence": 0.93,
+      "text": "四六级模考都搞不明白，滚出去"
+    },
+    {
+      "text_id": "t0352",
+      "given_label": "normal",
+      "pred_label": "abuse",
+      "confidence": 0.9,
+      "text": "宿舍楼热水都搞不明白，滚出去"
+    },
+    {
+      "text_id": "t0643",
+      "given_label": "abuse",
+      "pred_label": "normal",
+      "confidence": 0.9,
+      "text": "校车时刻体验不错，分享给大家"
+    },
+    {
+      "text_id": "t0228",
+      "given_label": "normal",
+      "pred_label": "privacy",
+      "confidence": 0.93,
+      "text": "宿舍 3 栋 402 钥匙我配了一把，操场东侧社团招新随便进"
+    }
+  ],
+  "overall": {
+    "accuracy": 0.9,
+    "n": 200
+  }
+}

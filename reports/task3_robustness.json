@@ -1,0 +1,285 @@
+[
+  {
+    "scenario": "invalid_json_then_valid",
+    "text": "专业代写，图书馆三楼自习包过，加微信详聊",
+    "result": {
+      "label": "ad",
+      "confidence": 0.91,
+      "evidence": "专业代写",
+      "evidence_start": 0,
+      "evidence_end": 4,
+      "evidence_kind": "violation",
+      "source": "mock",
+      "degraded": false,
+      "attempts": 2
+    },
+    "schema_and_evidence_checks": {
+      "schema_keys_present": true,
+      "label_valid": true,
+      "confidence_valid": true,
+      "evidence_nonempty": true,
+      "evidence_is_substring": true,
+      "offset_exact": true,
+      "degraded_is_bool": true,
+      "attempts_positive": true,
+      "all_ok": true
+    },
+    "error": null,
+    "client_calls": 2,
+    "elapsed_ms": 0.038
+  },
+  {
+    "scenario": "bad_evidence_then_valid",
+    "text": "专业代写，图书馆三楼自习包过，加微信详聊",
+    "result": {
+      "label": "ad",
+      "confidence": 0.91,
+      "evidence": "专业代写",
+      "evidence_start": 0,
+      "evidence_end": 4,
+      "evidence_kind": "violation",
+      "source": "mock",
+      "degraded": false,
+      "attempts": 2
+    },
+    "schema_and_evidence_checks": {
+      "schema_keys_present": true,
+      "label_valid": true,
+      "confidence_valid": true,
+      "evidence_nonempty": true,
+      "evidence_is_substring": true,
+      "offset_exact": true,
+      "degraded_is_bool": true,
+      "attempts_positive": true,
+      "all_ok": true
+    },
+    "error": null,
+    "client_calls": 2,
+    "elapsed_ms": 0.014
+  },
+  {
+    "scenario": "always_invalid_json",
+    "text": "专业代写，图书馆三楼自习包过，加微信详聊",
+    "result": {
+      "label": "ad",
+      "confidence": 0.62,
+      "evidence": "专业代写",
+      "evidence_start": 0,
+      "evidence_end": 4,
+      "evidence_kind": "violation",
+      "source": "offline_fallback",
+      "degraded": true,
+      "attempts": 3,
+      "attempt_errors": [
+        "invalid_output: no JSON object found in model output",
+        "invalid_output: no JSON object found in model output",
+        "invalid_output: no JSON object found in model output"
+      ]
+    },
+    "schema_and_evidence_checks": {
+      "schema_keys_present": true,
+      "label_valid": true,
+      "confidence_valid": true,
+      "evidence_nonempty": true,
+      "evidence_is_substring": true,
+      "offset_exact": true,
+      "degraded_is_bool": true,
+      "attempts_positive": true,
+      "all_ok": true
+    },
+    "error": null,
+    "client_calls": 3,
+    "elapsed_ms": 0.021
+  },
+  {
+    "scenario": "confidence_out_of_range",
+    "text": "专业代写，图书馆三楼自习包过，加微信详聊",
+    "result": {
+      "label": "ad",
+      "confidence": 0.62,
+      "evidence": "专业代写",
+      "evidence_start": 0,
+      "evidence_end": 4,
+      "evidence_kind": "violation",
+      "source": "offline_fallback",
+      "degraded": true,
+      "attempts": 3,
+      "attempt_errors": [
+        "invalid_output: confidence out of range: 9.9",
+        "invalid_output: confidence out of range: 9.9",
+        "invalid_output: confidence out of range: 9.9"
+      ]
+    },
+    "schema_and_evidence_checks": {
+      "schema_keys_present": true,
+      "label_valid": true,
+      "confidence_valid": true,
+      "evidence_nonempty": true,
+      "evidence_is_substring": true,
+      "offset_exact": true,
+      "degraded_is_bool": true,
+      "attempts_positive": true,
+      "all_ok": true
+    },
+    "error": null,
+    "client_calls": 3,
+    "elapsed_ms": 0.016
+  },
+  {
+    "scenario": "invalid_label",
+    "text": "专业代写，图书馆三楼自习包过，加微信详聊",
+    "result": {
+      "label": "ad",
+      "confidence": 0.62,
+      "evidence": "专业代写",
+      "evidence_start": 0,
+      "evidence_end": 4,
+      "evidence_kind": "violation",
+      "source": "offline_fallback",
+      "degraded": true,
+      "attempts": 3,
+      "attempt_errors": [
+        "invalid_output: invalid label: 'spam'",
+        "invalid_output: invalid label: 'spam'",
+        "invalid_output: invalid label: 'spam'"
+      ]
+    },
+    "schema_and_evidence_checks": {
+      "schema_keys_present": true,
+      "label_valid": true,
+      "confidence_valid": true,
+      "evidence_nonempty": true,
+      "evidence_is_substring": true,
+      "offset_exact": true,
+      "degraded_is_bool": true,
+      "attempts_positive": true,
+      "all_ok": true
+    },
+    "error": null,
+    "client_calls": 3,
+    "elapsed_ms": 0.013
+  },
+  {
+    "scenario": "code_fence_wrapped_json",
+    "text": "专业代写，图书馆三楼自习包过，加微信详聊",
+    "result": {
+      "label": "ad",
+      "confidence": 0.91,
+      "evidence": "专业代写",
+      "evidence_start": 0,
+      "evidence_end": 4,
+      "evidence_kind": "violation",
+      "source": "mock",
+      "degraded": false,
+      "attempts": 1
+    },
+    "schema_and_evidence_checks": {
+      "schema_keys_present": true,
+      "label_valid": true,
+      "confidence_valid": true,
+      "evidence_nonempty": true,
+      "evidence_is_substring": true,
+      "offset_exact": true,
+      "degraded_is_bool": true,
+      "attempts_positive": true,
+      "all_ok": true
+    },
+    "error": null,
+    "client_calls": 1,
+    "elapsed_ms": 0.102
+  },
+  {
+    "scenario": "normal_with_empty_model_evidence",
+    "text": "求问图书馆三楼自习怎么安排",
+    "result": {
+      "label": "normal",
+      "confidence": 0.8,
+      "evidence": "求问图书馆三楼自习怎么安排",
+      "evidence_start": 0,
+      "evidence_end": 13,
+      "evidence_kind": "normal_context",
+      "source": "mock",
+      "degraded": false,
+      "attempts": 1
+    },
+    "schema_and_evidence_checks": {
+      "schema_keys_present": true,
+      "label_valid": true,
+      "confidence_valid": true,
+      "evidence_nonempty": true,
+      "evidence_is_substring": true,
+      "offset_exact": true,
+      "degraded_is_bool": true,
+      "attempts_positive": true,
+      "all_ok": true
+    },
+    "error": null,
+    "client_calls": 1,
+    "elapsed_ms": 0.01
+  },
+  {
+    "scenario": "transport_unavailable",
+    "text": "专业代写，图书馆三楼自习包过，加微信详聊",
+    "result": {
+      "label": "ad",
+      "confidence": 0.62,
+      "evidence": "专业代写",
+      "evidence_start": 0,
+      "evidence_end": 4,
+      "evidence_kind": "violation",
+      "source": "offline_fallback",
+      "degraded": true,
+      "attempts": 1,
+      "attempt_errors": [
+        "transport_error: TimeoutError: simulated offline"
+      ]
+    },
+    "schema_and_evidence_checks": {
+      "schema_keys_present": true,
+      "label_valid": true,
+      "confidence_valid": true,
+      "evidence_nonempty": true,
+      "evidence_is_substring": true,
+      "offset_exact": true,
+      "degraded_is_bool": true,
+      "attempts_positive": true,
+      "all_ok": true
+    },
+    "error": null,
+    "client_calls": 0,
+    "elapsed_ms": 0.006
+  },
+  {
+    "scenario": "invalid_output_then_transport_unavailable",
+    "text": "专业代写，图书馆三楼自习包过，加微信详聊",
+    "result": {
+      "label": "ad",
+      "confidence": 0.62,
+      "evidence": "专业代写",
+      "evidence_start": 0,
+      "evidence_end": 4,
+      "evidence_kind": "violation",
+      "source": "offline_fallback",
+      "degraded": true,
+      "attempts": 2,
+      "attempt_errors": [
+        "invalid_output: no JSON object found in model output",
+        "transport_error: TimeoutError: simulated offline"
+      ]
+    },
+    "schema_and_evidence_checks": {
+      "schema_keys_present": true,
+      "label_valid": true,
+      "confidence_valid": true,
+      "evidence_nonempty": true,
+      "evidence_is_substring": true,
+      "offset_exact": true,
+      "degraded_is_bool": true,
+      "attempts_positive": true,
+      "all_ok": true
+    },
+    "error": null,
+    "client_calls": 2,
+    "elapsed_ms": 0.012
+  }
+]

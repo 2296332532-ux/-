@@ -1,0 +1,14 @@
+{
+  "initial_cards": 10,
+  "ad_publish_box": "你的内容：低价出售考试答案，需要的私聊加微信\nad 置信度 0.62 · 来源 mock · 尝试 1 次 · 证据「低价出售考试答案」 · 已拦截",
+  "ad_rows": 1,
+  "ad_marks": 1,
+  "good_publish_box": "你的内容：今晚七点图书馆三楼自习，有人一起吗？\nnormal 置信度 0.62 · 来源 mock · 尝试 1 次 · 证据「今晚七点图书馆三楼自习，有人一起吗？」 · 已发布（p0001）",
+  "good_visible_in_feed": true,
+  "cards_after": 10,
+  "last_card": "今晚七点图书馆三楼自习，有人一起吗？\n校园动态 · 分数 0 · p0001 · 新发布\n刚通过审核的新发布内容，互动数据还很少，作为探索内容展示。\n新发布探索内容：刚通过审核 · 发布者 u0020 · 2026-12-17 20:44:53",
+  "logs_text": "今晚七点图书馆三楼自习，有人一起吗？\tnormal\t0.62\tmock\n尝试 1 次\n\t「今晚七点图书馆三楼自习，有人一起吗？」\n偏移 [0, 18) · normal_context\n\n低价出售考试答案，需要的私聊加微信\tad\t0.62\tmock\n尝试 1 次\n\t「低价出售考试答案」\n偏移 [0, 8) · violation",
+  "marks_after": 2,
+  "stat": "320 用户 · 60 内容 · 5290 交互 · mock/rule-mock-v1 · 缓存 0",
+  "passed": true
+}

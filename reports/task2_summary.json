@@ -1,0 +1,394 @@
+{
+  "meta": {
+    "n_users": 320,
+    "n_items": 60,
+    "k_factors": 16,
+    "epochs": 40,
+    "lr": 0.01,
+    "lam": 0.05,
+    "model_seed": 42,
+    "metric_k": 10,
+    "main_split_seed": 42,
+    "robustness_split_seeds": [
+      7,
+      2026,
+      31415,
+      271828
+    ],
+    "cold_definition": "train interactions < 3",
+    "legacy_args": {
+      "k": 16,
+      "epochs": 40,
+      "lr": 0.01,
+      "lam": 0.05,
+      "alpha": 0.6
+    },
+    "alphas": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "chosen_alpha": 0.6,
+    "hybrid_beta": 0.6,
+    "hybrid_rule": "warm: 0.4*row_zscore(SocialMF-Fix)+0.6*row_zscore(ItemKNN); cold(<3): 0->popularity, 1->category prior, 2->ItemKNN"
+  },
+  "main_split": [
+    {
+      "method": "popularity",
+      "p@10": 0.1278,
+      "r@10": 0.4216,
+      "cold_p@10": 0.03,
+      "cold_users": 20,
+      "cold_hits": 6,
+      "cold_test_pos": 17
+    },
+    {
+      "method": "itemknn",
+      "p@10": 0.2153,
+      "r@10": 0.7103,
+      "cold_p@10": 0.045,
+      "cold_users": 20,
+      "cold_hits": 9,
+      "cold_test_pos": 17
+    },
+    {
+      "method": "mf",
+      "p@10": 0.1781,
+      "r@10": 0.5876,
+      "cold_p@10": 0.02,
+      "cold_users": 20,
+      "cold_hits": 4,
+      "cold_test_pos": 17
+    },
+    {
+      "method": "socialmf_legacy_bug",
+      "p@10": 0.1422,
+      "r@10": 0.4691,
+      "cold_p@10": 0.01,
+      "cold_users": 20,
+      "cold_hits": 2,
+      "cold_test_pos": 17
+    },
+    {
+      "method": "socialmf_fixed_a0.6",
+      "p@10": 0.1959,
+      "r@10": 0.6464,
+      "cold_p@10": 0.04,
+      "cold_users": 20,
+      "cold_hits": 8,
+      "cold_test_pos": 17
+    },
+    {
+      "method": "ensemble_smf_knn",
+      "p@10": 0.2169,
+      "r@10": 0.7155,
+      "cold_p@10": 0.045,
+      "cold_users": 20,
+      "cold_hits": 9,
+      "cold_test_pos": 17
+    },
+    {
+      "method": "cs_hybrid",
+      "p@10": 0.2169,
+      "r@10": 0.7155,
+      "cold_p@10": 0.045,
+      "cold_users": 20,
+      "cold_hits": 9,
+      "cold_test_pos": 17
+    }
+  ],
+  "multisplit": [
+    {
+      "method": "popularity",
+      "p@10_mean": 0.1279,
+      "p@10_std": 0.0035,
+      "r@10_mean": 0.422,
+      "r@10_std": 0.0114,
+      "cold_p@10_mean": 0.019,
+      "cold_p@10_std": 0.0065,
+      "cold_hits_mean": 3.8,
+      "cold_hits_std": 1.3038,
+      "per_split_cold_p@10": [
+        0.03,
+        0.02,
+        0.015,
+        0.015,
+        0.015
+      ],
+      "per_split_p@10": [
+        0.1278,
+        0.1244,
+        0.125,
+        0.1328,
+        0.1297
+      ]
+    },
+    {
+      "method": "itemknn",
+      "p@10_mean": 0.2107,
+      "p@10_std": 0.0044,
+      "r@10_mean": 0.6953,
+      "r@10_std": 0.0143,
+      "cold_p@10_mean": 0.045,
+      "cold_p@10_std": 0.0079,
+      "cold_hits_mean": 9.0,
+      "cold_hits_std": 1.5811,
+      "per_split_cold_p@10": [
+        0.045,
+        0.055,
+        0.04,
+        0.035,
+        0.05
+      ],
+      "per_split_p@10": [
+        0.2153,
+        0.2062,
+        0.2059,
+        0.2134,
+        0.2128
+      ]
+    },
+    {
+      "method": "mf",
+      "p@10_mean": 0.1774,
+      "p@10_std": 0.0027,
+      "r@10_mean": 0.5853,
+      "r@10_std": 0.0089,
+      "cold_p@10_mean": 0.017,
+      "cold_p@10_std": 0.0057,
+      "cold_hits_mean": 3.4,
+      "cold_hits_std": 1.1402,
+      "per_split_cold_p@10": [
+        0.02,
+        0.015,
+        0.015,
+        0.025,
+        0.01
+      ],
+      "per_split_p@10": [
+        0.1781,
+        0.1813,
+        0.1772,
+        0.1769,
+        0.1737
+      ]
+    },
+    {
+      "method": "socialmf_legacy_bug",
+      "p@10_mean": 0.1414,
+      "p@10_std": 0.0046,
+      "r@10_mean": 0.4664,
+      "r@10_std": 0.0153,
+      "cold_p@10_mean": 0.011,
+      "cold_p@10_std": 0.0042,
+      "cold_hits_mean": 2.2,
+      "cold_hits_std": 0.8367,
+      "per_split_cold_p@10": [
+        0.01,
+        0.005,
+        0.015,
+        0.015,
+        0.01
+      ],
+      "per_split_p@10": [
+        0.1422,
+        0.1441,
+        0.1469,
+        0.135,
+        0.1388
+      ]
+    },
+    {
+      "method": "socialmf_fixed_a0.6",
+      "p@10_mean": 0.1978,
+      "p@10_std": 0.0041,
+      "r@10_mean": 0.6524,
+      "r@10_std": 0.0135,
+      "cold_p@10_mean": 0.033,
+      "cold_p@10_std": 0.0076,
+      "cold_hits_mean": 6.6,
+      "cold_hits_std": 1.5166,
+      "per_split_cold_p@10": [
+        0.04,
+        0.04,
+        0.025,
+        0.035,
+        0.025
+      ],
+      "per_split_p@10": [
+        0.1959,
+        0.1916,
+        0.2016,
+        0.2009,
+        0.1988
+      ]
+    },
+    {
+      "method": "ensemble_smf_knn",
+      "p@10_mean": 0.2158,
+      "p@10_std": 0.004,
+      "r@10_mean": 0.712,
+      "r@10_std": 0.0132,
+      "cold_p@10_mean": 0.037,
+      "cold_p@10_std": 0.0084,
+      "cold_hits_mean": 7.4,
+      "cold_hits_std": 1.6733,
+      "per_split_cold_p@10": [
+        0.045,
+        0.045,
+        0.035,
+        0.035,
+        0.025
+      ],
+      "per_split_p@10": [
+        0.2169,
+        0.2103,
+        0.2134,
+        0.2206,
+        0.2178
+      ]
+    },
+    {
+      "method": "cs_hybrid",
+      "p@10_mean": 0.2165,
+      "p@10_std": 0.004,
+      "r@10_mean": 0.7142,
+      "r@10_std": 0.0132,
+      "cold_p@10_mean": 0.048,
+      "cold_p@10_std": 0.0057,
+      "cold_hits_mean": 9.6,
+      "cold_hits_std": 1.1402,
+      "per_split_cold_p@10": [
+        0.045,
+        0.055,
+        0.05,
+        0.04,
+        0.05
+      ],
+      "per_split_p@10": [
+        0.2169,
+        0.2109,
+        0.2144,
+        0.2209,
+        0.2194
+      ]
+    }
+  ],
+  "alpha_summary": [
+    {
+      "alpha": 0.0,
+      "p@10_mean": 0.1774,
+      "p@10_std": 0.0027,
+      "r@10_mean": 0.5853,
+      "r@10_std": 0.0089,
+      "cold_p@10_mean": 0.017,
+      "cold_p@10_std": 0.0057
+    },
+    {
+      "alpha": 0.1,
+      "p@10_mean": 0.1858,
+      "p@10_std": 0.0036,
+      "r@10_mean": 0.613,
+      "r@10_std": 0.012,
+      "cold_p@10_mean": 0.021,
+      "cold_p@10_std": 0.0089
+    },
+    {
+      "alpha": 0.2,
+      "p@10_mean": 0.1906,
+      "p@10_std": 0.0011,
+      "r@10_mean": 0.6289,
+      "r@10_std": 0.0035,
+      "cold_p@10_mean": 0.022,
+      "cold_p@10_std": 0.0091
+    },
+    {
+      "alpha": 0.3,
+      "p@10_mean": 0.195,
+      "p@10_std": 0.0024,
+      "r@10_mean": 0.6433,
+      "r@10_std": 0.0079,
+      "cold_p@10_mean": 0.025,
+      "cold_p@10_std": 0.0071
+    },
+    {
+      "alpha": 0.4,
+      "p@10_mean": 0.1972,
+      "p@10_std": 0.002,
+      "r@10_mean": 0.6505,
+      "r@10_std": 0.0066,
+      "cold_p@10_mean": 0.032,
+      "cold_p@10_std": 0.0084
+    },
+    {
+      "alpha": 0.5,
+      "p@10_mean": 0.1976,
+      "p@10_std": 0.0018,
+      "r@10_mean": 0.652,
+      "r@10_std": 0.0061,
+      "cold_p@10_mean": 0.031,
+      "cold_p@10_std": 0.0089
+    },
+    {
+      "alpha": 0.6,
+      "p@10_mean": 0.1978,
+      "p@10_std": 0.0041,
+      "r@10_mean": 0.6524,
+      "r@10_std": 0.0135,
+      "cold_p@10_mean": 0.033,
+      "cold_p@10_std": 0.0076
+    },
+    {
+      "alpha": 0.8,
+      "p@10_mean": 0.1955,
+      "p@10_std": 0.0036,
+      "r@10_mean": 0.6451,
+      "r@10_std": 0.012,
+      "cold_p@10_mean": 0.032,
+      "cold_p@10_std": 0.0067
+    },
+    {
+      "alpha": 1.0,
+      "p@10_mean": 0.193,
+      "p@10_std": 0.003,
+      "r@10_mean": 0.6367,
+      "r@10_std": 0.0098,
+      "cold_p@10_mean": 0.03,
+      "cold_p@10_std": 0.01
+    }
+  ],
+  "geometry_summary": {
+    "socialmf_legacy_bug_cold": {
+      "n_users": 20,
+      "mean_cosine": -0.3449,
+      "mean_distance": 1.9911
+    },
+    "socialmf_legacy_bug_warm": {
+      "n_users": 300,
+      "mean_cosine": 0.2134,
+      "mean_distance": 1.4883
+    },
+    "socialmf_fixed_cold": {
+      "n_users": 20,
+      "mean_cosine": 0.9867,
+      "mean_distance": 0.1496
+    },
+    "socialmf_fixed_warm": {
+      "n_users": 300,
+      "mean_cosine": 0.9944,
+      "mean_distance": 0.0758
+    }
+  },
+  "cold_train_count_distribution": {
+    "0": 1,
+    "1": 9,
+    "2": 10
+  },
+  "elapsed_sec": 74.29
+}

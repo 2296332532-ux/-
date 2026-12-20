@@ -1,0 +1,66 @@
+{
+  "taskbook_claims": {
+    "knn_k3_macro_f1": 0.9055,
+    "kmeans_k2_silhouette": 0.2712
+  },
+  "split_seed_probe": {
+    "seeds": "0..99",
+    "n": 100,
+    "seed7": {
+      "seed": 7,
+      "accuracy": 0.8933,
+      "macro_f1": 0.8767
+    },
+    "mean": 0.8748,
+    "min": 0.8271,
+    "max": 0.9212,
+    "count_ge_09055": 5,
+    "top5": [
+      {
+        "seed": 60,
+        "accuracy": 0.92,
+        "macro_f1": 0.9212
+      },
+      {
+        "seed": 12,
+        "accuracy": 0.92,
+        "macro_f1": 0.9092
+      },
+      {
+        "seed": 47,
+        "accuracy": 0.9156,
+        "macro_f1": 0.9081
+      },
+      {
+        "seed": 6,
+        "accuracy": 0.9111,
+        "macro_f1": 0.9065
+      },
+      {
+        "seed": 53,
+        "accuracy": 0.9111,
+        "macro_f1": 0.9065
+      }
+    ],
+    "note": "Taskbook quotes KNN k=3 0.9055 as the best baseline; seed=7 (hard-coded in train.py) gives 0.8767/0.8711 depending on numpy. Other split seeds span .8271-.9212; .9055 lies in that range (upper tail) but is not produced by the hard-coded seed=7."
+  },
+  "kmeans_init_probe": {
+    "rownorm_300seeds": {
+      "mean": 0.143351,
+      "min": 0.143228,
+      "max": 0.143387,
+      "seed42": 0.143228
+    },
+    "raw_800seeds": {
+      "mean": 0.261657,
+      "min": 0.0,
+      "max": 0.269378
+    },
+    "note": "Taskbook 0.2712 not reached: row-normalized (actual train.py) tops at ~0.1434, raw 0/1 tops at ~0.2694 across 800 inits. Taskbook K-Means number therefore is not explained by initialization luck under either representation with this implementation."
+  },
+  "versions": {
+    "python": "3.14.6",
+    "numpy": "2.4.6"
+  },
+  "conclusion": "Taskbook numbers appear to come from a different run/version than the shipped code+reports. KNN number is plausible under another split seed; KMeans .2712 is not reachable by init randomness in either normalized or raw representation here. Data is identical (verified hashes of regenerated CSV)."
+}

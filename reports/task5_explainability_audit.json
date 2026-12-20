@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "n_users": 320,
+    "n_items": 60,
+    "topk_audited": 10,
+    "total_recommendations_audited": 3079,
+    "zero_history_users": 1,
+    "users_with_fewer_than_topk_unseen": 14,
+    "strategy_counts": {
+      "itemknn_neighbors": 3069,
+      "popularity_fallback": 10
+    },
+    "failure_count": 0,
+    "failures_sample": [],
+    "audit_evidence_checked": 900,
+    "audit_evidence_ok": 900,
+    "audit_evidence_kind_counts": {
+      "violation": 383,
+      "normal_context": 478,
+      "model_quote": 39
+    },
+    "ui_static_checks": {
+      "has_html_escape_helper": true,
+      "renders_recommendation_reason": true,
+      "renders_verifiable_evidence_chips": true,
+      "highlights_audit_evidence_from_offsets": true,
+      "shows_degraded_source_attempts": true,
+      "escapes_dynamic_text_before_innerHTML": true
+    },
+    "elapsed_sec": 0.31
+  },
+  "audit_rule": "All checks are recomputed from original R and ItemKNN effective similarity matrix; reason strings are verified to cite the actual top neighbor title/similarity and count."
+}

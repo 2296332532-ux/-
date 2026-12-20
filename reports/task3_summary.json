@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "backend": "mock",
+    "model": "rule-mock-v1",
+    "n_eval_200": 200,
+    "n_all_900": 900,
+    "max_retries": 2,
+    "evidence_definition": "text[evidence_start:evidence_end] == evidence and evidence in text",
+    "baseline_reference": {
+      "accuracy": 0.825,
+      "macro_f1": 0.8091,
+      "evidence_traceable": "96/200",
+      "source": "随附 reports/llm.md 与任务书"
+    }
+  },
+  "first_200": {
+    "metrics_against_noisy_labels": {
+      "accuracy": 0.825,
+      "macro_f1": 0.8091,
+      "per_class": {
+        "abuse": {
+          "precision": 0.6667,
+          "recall": 0.7568,
+          "f1": 0.7089,
+          "support": 37
+        },
+        "ad": {
+          "precision": 0.9143,
+          "recall": 0.7273,
+          "f1": 0.8101,
+          "support": 44
+        },
+        "normal": {
+          "precision": 0.8269,
+          "recall": 0.9247,
+          "f1": 0.8731,
+          "support": 93
+        },
+        "privacy": {
+          "precision": 1.0,
+          "recall": 0.7308,
+          "f1": 0.8444,
+          "support": 26
+        }
+      }
+    },
+    "checks": {
+      "schema_keys_present": 200,
+      "label_valid": 200,
+      "confidence_valid": 200,
+      "evidence_nonempty": 200,
+      "evidence_is_substring": 200,
+      "offset_exact": 200,
+      "degraded_is_bool": 200,
+      "attempts_positive": 200,
+      "all_ok": 200
+    },
+    "source_counts": {
+      "mock": 200
+    },
+    "degraded_counts": {
+      "False": 200
+    },
+    "evidence_kind_counts": {
+      "violation": 89,
+      "normal_context": 104,
+      "model_quote": 7
+    },
+    "attempts_counts": {
+      "1": 200
+    }
+  },
+  "all_900": {
+    "metrics_against_noisy_labels": {
+      "accuracy": 0.8,
+      "macro_f1": 0.782,
+      "per_class": {
+        "abuse": {
+          "precision": 0.6536,
+          "recall": 0.6882,
+          "f1": 0.6705,
+          "support": 170
+        },
+        "ad": {
+          "precision": 0.9091,
+          "recall": 0.6842,
+          "f1": 0.7808,
+          "support": 190
+        },
+        "normal": {
+          "precision": 0.7824,
+          "recall": 0.935,
+          "f1": 0.8519,
+          "support": 400
+        },
+        "privacy": {
+          "precision": 0.99,
+          "recall": 0.7071,
+          "f1": 0.825,
+          "support": 140
+        }
+      }
+    },
+    "checks": {
+      "schema_keys_present": 900,
+      "label_valid": 900,
+      "confidence_valid": 900,
+      "evidence_nonempty": 900,
+      "evidence_is_substring": 900,
+      "offset_exact": 900,
+      "degraded_is_bool": 900,
+      "attempts_positive": 900,
+      "all_ok": 900
+    },
+    "source_counts": {
+      "mock": 900
+    },
+    "degraded_counts": {
+      "False": 900
+    },
+    "evidence_kind_counts": {
+      "violation": 383,
+      "normal_context": 478,
+      "model_quote": 39
+    }
+  },
+  "elapsed_sec": 0.04
+}

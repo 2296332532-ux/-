@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "backend": "deepseek",
+    "model_requested": "deepseek-chat",
+    "model_response": "deepseek-flash",
+    "base_url": "https://api.deepseek.com/v1",
+    "limit": 200,
+    "timestamp": "2026-12-20 19:39:02",
+    "max_retries": 2,
+    "timeout_sec": 60.0,
+    "note": "API key was supplied only via the LLM_API_KEY environment variable and is not stored in this repository.",
+    "labels": [
+      "abuse",
+      "ad",
+      "normal",
+      "privacy"
+    ],
+    "label_noise_note": "数据含约8%第二标注组噪声；Accuracy/Macro-F1 是相对带噪标签的指标。"
+  },
+  "usage": {
+    "api_calls": 202,
+    "usage_totals": {
+      "prompt_tokens": 11897,
+      "completion_tokens": 4512,
+      "total_tokens": 16409,
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 11897
+    },
+    "elapsed_sec": 115.86
+  },
+  "latency_sec": {
+    "mean": 0.579,
+    "p50": 0.44,
+    "p95": 1.451,
+    "min": 0.252,
+    "max": 2.401
+  },
+  "metrics_all_with_fallback": {
+    "accuracy": 0.9,
+    "macro_f1": 0.8989,
+    "per_class": {
+      "abuse": {
+        "precision": 0.8333,
+        "recall": 0.9459,
+        "f1": 0.8861,
+        "support": 37
+      },
+      "ad": {
+        "precision": 0.82,
+        "recall": 0.9318,
+        "f1": 0.8723,
+        "support": 44
+      },
+      "normal": {
+        "precision": 0.9756,
+        "recall": 0.8602,
+        "f1": 0.9143,
+        "support": 93
+      },
+      "privacy": {
+        "precision": 0.9231,
+        "recall": 0.9231,
+        "f1": 0.9231,
+        "support": 26
+      }
+    }
+  },
+  "metrics_non_degraded_model_only": {
+    "accuracy": 0.9,
+    "macro_f1": 0.8989,
+    "per_class": {
+      "abuse": {
+        "precision": 0.8333,
+        "recall": 0.9459,
+        "f1": 0.8861,
+        "support": 37
+      },
+      "ad": {
+        "precision": 0.82,
+        "recall": 0.9318,
+        "f1": 0.8723,
+        "support": 44
+      },
+      "normal": {
+        "precision": 0.9756,
+        "recall": 0.8602,
+        "f1": 0.9143,
+        "support": 93
+      },
+      "privacy": {
+        "precision": 0.9231,
+        "recall": 0.9231,
+        "f1": 0.9231,
+        "support": 26
+      }
+    }
+  },
+  "non_degraded_count": 200,
+  "degraded_count": 0,
+  "source_counts": {
+    "deepseek": 200
+  },
+  "degraded_counts": {
+    "False": 200
+  },
+  "attempts_counts": {
+    "1": 198,
+    "2": 2
+  },
+  "evidence_kind_counts": {
+    "violation": 114,
+    "normal_context": 82,
+    "model_quote": 4
+  },
+  "transport_retries_total": 0,
+  "checks": {
+    "schema_keys_present": 200,
+    "label_valid": 200,
+    "confidence_valid": 200,
+    "evidence_nonempty": 200,
+    "evidence_is_substring": 200,
+    "offset_exact": 200,
+    "all_ok": 200
+  },
+  "confusion_matrix": {
+    "abuse": {
+      "abuse": 35,
+      "ad": 0,
+      "normal": 2,
+      "privacy": 0
+    },
+    "ad": {
+      "abuse": 3,
+      "ad": 41,
+      "normal": 0,
+      "privacy": 0
+    },
+    "normal": {
+      "abuse": 3,
+      "ad": 8,
+      "normal": 80,
+      "privacy": 2
+    },
+    "privacy": {
+      "abuse": 1,
+      "ad": 1,
+      "normal": 0,
+      "privacy": 24
+    }
+  }
+}

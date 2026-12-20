@@ -1,0 +1,307 @@
+{
+  "meta": {
+    "data": "data/ (unchanged)",
+    "n_texts": 900,
+    "n_features": 153,
+    "labels": [
+      "abuse",
+      "ad",
+      "normal",
+      "privacy"
+    ],
+    "holdout": {
+      "seed": 7,
+      "ratio": 0.25,
+      "n_train": 675,
+      "n_test": 225
+    },
+    "lr_epochs": 400,
+    "cv_folds": 5,
+    "cv_seed": 2026
+  },
+  "lr_grid": {
+    "lr": [
+      0.05,
+      0.1,
+      0.2,
+      0.5,
+      1.0
+    ],
+    "l2": [
+      0.0,
+      0.0001,
+      0.0003,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "n_trials": 50
+  },
+  "lr_selection": {
+    "rule": "5-fold stratified CV: first require mean Macro-F1 tied at the maximum; among those whose CV log-loss is within 0.005 of the group minimum, choose the one with the smallest train-to-validation log-loss gap (less overfitting). Fixed holdout test is reported only, never used for selection.",
+    "best_cv": {
+      "trial": 13,
+      "lr": 0.1,
+      "l2": 0.0003,
+      "epochs": 400,
+      "status": "ok",
+      "holdout_accuracy": 0.9111111111111111,
+      "holdout_macro_f1": 0.8998615769706544,
+      "holdout_log_loss": 0.39097099610949854,
+      "final_train_loss": 0.3170348287608166,
+      "final_train_acc": 0.917037037037037,
+      "train_ce_logloss": 0.3148458144210869,
+      "weight_l2_sq": 14.59342894842078,
+      "sec_holdout": 0.0519,
+      "cv_accuracy_mean": 0.915556,
+      "cv_macro_f1_mean": 0.908409,
+      "cv_macro_f1_std": 0.036388,
+      "cv_log_loss_mean": 0.371853,
+      "cv_oof_accuracy": 0.915556,
+      "cv_oof_macro_f1": 0.908489,
+      "train_val_logloss_gap": 0.057007
+    },
+    "best_holdout": {
+      "trial": 1,
+      "lr": 0.05,
+      "l2": 0.0,
+      "epochs": 400,
+      "status": "ok",
+      "holdout_accuracy": 0.9111111111111111,
+      "holdout_macro_f1": 0.8998615769706544,
+      "holdout_log_loss": 0.3902874712776428,
+      "final_train_loss": 0.3365866155142257,
+      "final_train_acc": 0.917037037037037,
+      "train_ce_logloss": 0.3365866155165772,
+      "weight_l2_sq": 10.711076689152337,
+      "sec_holdout": 0.0787,
+      "cv_accuracy_mean": 0.915556,
+      "cv_macro_f1_mean": 0.908409,
+      "cv_macro_f1_std": 0.036388,
+      "cv_log_loss_mean": 0.375879,
+      "cv_oof_accuracy": 0.915556,
+      "cv_oof_macro_f1": 0.908489,
+      "train_val_logloss_gap": 0.039293
+    },
+    "chosen": {
+      "trial": 4,
+      "lr": 0.05,
+      "l2": 0.001,
+      "epochs": 400,
+      "status": "ok",
+      "holdout_accuracy": 0.9111111111111111,
+      "holdout_macro_f1": 0.8998615769706544,
+      "holdout_log_loss": 0.3909686843723773,
+      "final_train_loss": 0.3430060913195758,
+      "final_train_acc": 0.917037037037037,
+      "train_ce_logloss": 0.33773146897457595,
+      "weight_l2_sq": 10.549244694672655,
+      "sec_holdout": 0.0525,
+      "cv_accuracy_mean": 0.915556,
+      "cv_macro_f1_mean": 0.908409,
+      "cv_macro_f1_std": 0.036388,
+      "cv_log_loss_mean": 0.376653,
+      "cv_oof_accuracy": 0.915556,
+      "cv_oof_macro_f1": 0.908489,
+      "train_val_logloss_gap": 0.038922
+    },
+    "cv_macro_f1_max": 0.908409,
+    "n_trials_tied_at_max_macro_f1": 40,
+    "cv_logloss_min_among_top_f1": 0.371853,
+    "selection_pool_trials": [
+      1,
+      2,
+      3,
+      4,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      26
+    ]
+  },
+  "kmeans_selection": {
+    "rule": "k chosen by highest mean silhouette over 11 initialization seeds; deployment seed fixed to 42 (same as baseline), not cherry-picked.",
+    "chosen_k": 2,
+    "chosen_seed": 42,
+    "summary_by_k": [
+      {
+        "k": 2,
+        "n_seeds": 11,
+        "silhouette_mean": 0.143344,
+        "silhouette_std": 6e-05,
+        "silhouette_min": 0.143228,
+        "silhouette_max": 0.143387,
+        "best_single_seed": 0,
+        "inertia_mean": 205.127,
+        "inertia_std": 0.007,
+        "iterations_mean": 4.73,
+        "converged_runs": 11
+      },
+      {
+        "k": 3,
+        "n_seeds": 11,
+        "silhouette_mean": 0.093758,
+        "silhouette_std": 0.053181,
+        "silhouette_min": -0.010843,
+        "silhouette_max": 0.130271,
+        "best_single_seed": 7,
+        "inertia_mean": 197.108,
+        "inertia_std": 2.562,
+        "iterations_mean": 7.91,
+        "converged_runs": 11
+      },
+      {
+        "k": 4,
+        "n_seeds": 11,
+        "silhouette_mean": 0.06295,
+        "silhouette_std": 0.039092,
+        "silhouette_min": -0.002385,
+        "silhouette_max": 0.096278,
+        "best_single_seed": 5,
+        "inertia_mean": 191.854,
+        "inertia_std": 3.528,
+        "iterations_mean": 9.91,
+        "converged_runs": 11
+      },
+      {
+        "k": 5,
+        "n_seeds": 11,
+        "silhouette_mean": 0.070076,
+        "silhouette_std": 0.028543,
+        "silhouette_min": 0.011422,
+        "silhouette_max": 0.096471,
+        "best_single_seed": 9,
+        "inertia_mean": 186.461,
+        "inertia_std": 2.76,
+        "iterations_mean": 11.55,
+        "converged_runs": 11
+      },
+      {
+        "k": 6,
+        "n_seeds": 11,
+        "silhouette_mean": 0.076181,
+        "silhouette_std": 0.022666,
+        "silhouette_min": 0.010747,
+        "silhouette_max": 0.096957,
+        "best_single_seed": 7,
+        "inertia_mean": 182.861,
+        "inertia_std": 1.378,
+        "iterations_mean": 10.45,
+        "converged_runs": 11
+      },
+      {
+        "k": 7,
+        "n_seeds": 11,
+        "silhouette_mean": 0.066759,
+        "silhouette_std": 0.024706,
+        "silhouette_min": 0.021794,
+        "silhouette_max": 0.092205,
+        "best_single_seed": 1,
+        "inertia_mean": 179.445,
+        "inertia_std": 1.627,
+        "iterations_mean": 9.64,
+        "converged_runs": 11
+      },
+      {
+        "k": 8,
+        "n_seeds": 11,
+        "silhouette_mean": 0.063829,
+        "silhouette_std": 0.020769,
+        "silhouette_min": 0.021261,
+        "silhouette_max": 0.089513,
+        "best_single_seed": 42,
+        "inertia_mean": 177.169,
+        "inertia_std": 1.315,
+        "iterations_mean": 11.18,
+        "converged_runs": 11
+      },
+      {
+        "k": 10,
+        "n_seeds": 11,
+        "silhouette_mean": 0.051836,
+        "silhouette_std": 0.024945,
+        "silhouette_min": 0.02434,
+        "silhouette_max": 0.086684,
+        "best_single_seed": 7,
+        "inertia_mean": 171.553,
+        "inertia_std": 2.43,
+        "iterations_mean": 11.55,
+        "converged_runs": 11
+      }
+    ],
+    "seed42_result": {
+      "k": 2,
+      "seed": 42,
+      "silhouette": 0.143228,
+      "inertia": 205.13,
+      "iterations": 3,
+      "converged": true
+    },
+    "best_single_run": {
+      "k": 2,
+      "seed": 0,
+      "silhouette": 0.143387,
+      "inertia": 205.133,
+      "iterations": 4,
+      "converged": true
+    }
+  },
+  "kmeans_representation_sensitivity": [
+    {
+      "k": 2,
+      "silhouette_mean": 0.263071,
+      "silhouette_std": 0.001792,
+      "silhouette_max": 0.266949
+    },
+    {
+      "k": 3,
+      "silhouette_mean": 0.201213,
+      "silhouette_std": 0.028011,
+      "silhouette_max": 0.222951
+    },
+    {
+      "k": 4,
+      "silhouette_mean": 0.204968,
+      "silhouette_std": 0.001749,
+      "silhouette_max": 0.206605
+    },
+    {
+      "k": 5,
+      "silhouette_mean": 0.169058,
+      "silhouette_std": 0.043597,
+      "silhouette_max": 0.216397
+    },
+    {
+      "k": 6,
+      "silhouette_mean": 0.126428,
+      "silhouette_std": 0.025886,
+      "silhouette_max": 0.183465
+    },
+    {
+      "k": 7,
+      "silhouette_mean": 0.113359,
+      "silhouette_std": 0.01188,
+      "silhouette_max": 0.136197
+    },
+    {
+      "k": 8,
+      "silhouette_mean": 0.099422,
+      "silhouette_std": 0.011403,
+      "silhouette_max": 0.111033
+    },
+    {
+      "k": 10,
+      "silhouette_mean": 0.092978,
+      "silhouette_std": 0.010219,
+      "silhouette_max": 0.116379
+    }
+  ],
+  "elapsed_sec": 23.29
+}
