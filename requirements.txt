@@ -1,3 +1,5 @@
 numpy>=1.24
 fastapi>=0.110
 uvicorn>=0.27
+matplotlib>=3.7   # 实验脚本画收敛曲线/对比图
+pytest>=7         # tests/ 回归测试

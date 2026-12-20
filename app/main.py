@@ -1,15 +1,25 @@
 """校园社群大模型推荐与审核平台后端。
 
-启动: python app/main.py  ->  http://127.0.0.1:8000
+启动: python app/main.py  -> http://127.0.0.1:8000
 页面: 登录 / 发布 / 推荐流 / 审核反馈
+
+相对基线的关键改动
+------------------
+* /api/recommend 候选过滤由 `R[i,j] > 0`（保留已读）修正为 `== 0`（只推未读）。
+* 推荐理由由真实 ItemKNN 贡献邻居/热度回退生成，附 evidence 字段。
+* 推荐改用 RecommendationService 批量预计算 + 响应缓存；新增 /api/recommend/batch。
+* 审核结果带原文偏移 evidence_start/evidence_end, 重试与降级字段来自 llm_client。
+* 审核通过的用户发布内容真正进入推荐池（末尾探索位）并使缓存失效。
 """
 import json
 import os
 import sys
+import threading
 import time
+import uuid
 
 import numpy as np
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -18,7 +28,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 import data as D  # noqa: E402
 import llm_client  # noqa: E402
-import recommend as RC  # noqa: E402
+from recommend_service import RecommendationService  # noqa: E402
 
 BASE = os.path.join(os.path.dirname(__file__), "..")
 DATA = D.load_all(os.path.join(BASE, "data"))
@@ -30,14 +40,21 @@ for a, b, w in D.social_edges(DATA["social"], N_U):
 
 app = FastAPI(title="Campus Rec & Moderation")
 app.mount("/static", StaticFiles(directory=os.path.join(BASE, "app", "static")), name="static")
-ENGINE = {"rec": None, "llm": llm_client.LLMClient(), "cache": {}, "audit": []}
+ENGINE = {"service": None, "llm": llm_client.LLMClient(), "audit": [], "warm_sec": None}
+_AUDIT_LOCK = threading.RLock()
+
+
+def _ensure_service():
+    if ENGINE["service"] is None:
+        t0 = time.perf_counter()
+        ENGINE["service"] = RecommendationService(R, DATA["users"], DATA["items"])
+        ENGINE["warm_sec"] = round(time.perf_counter() - t0, 6)
+    return ENGINE["service"]
 
 
 @app.on_event("startup")
 def _warm():
-    t0 = time.time()
-    ENGINE["rec"] = RC.ItemKNN(topk=30).fit(R)
-    ENGINE["warm_sec"] = round(time.time() - t0, 2)
+    _ensure_service()
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -56,49 +73,85 @@ def login(body: dict):
 
 @app.post("/api/publish")
 def publish(body: dict):
-    """发布内容: 先过审核, 通过后才进入推荐池。"""
+    """发布内容: 先审核；只有 normal 才真正进入推荐池，并使缓存失效。"""
     text = (body.get("text") or "").strip()
     if len(text) < 4:
         raise HTTPException(400, "text too short")
+    if len(text) > 1000:
+        raise HTTPException(400, "text too long (max 1000 chars)")
+    owner = body.get("user_id") or "anonymous"
+    if owner != "anonymous" and owner not in {u["user_id"] for u in DATA["users"]}:
+        raise HTTPException(404, "user not found")
     res = ENGINE["llm"].moderate(text)
-    ENGINE["audit"].append({"text": text, **res})
-    return {"audit": res, "published": res["label"] == "normal"}
+    svc = _ensure_service()
+    with _AUDIT_LOCK:
+        audit_id = f"a{len(ENGINE['audit']) + 1:05d}"
+        record = {"audit_id": audit_id, "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+                  "user_id": owner, "text": text, **res}
+        item = None
+        if res["label"] == "normal":
+            item = svc.add_published(text, owner_id=owner, audit_id=audit_id)
+            record["item_id"] = item["item_id"]
+        ENGINE["audit"].append(record)
+        if len(ENGINE["audit"]) > 500:
+            ENGINE["audit"] = ENGINE["audit"][-500:]
+    return {"audit": res, "published": res["label"] == "normal",
+            "item_id": item["item_id"] if item else None, "item": item}
 
 
 @app.get("/api/recommend")
-def recommend(user_id: str, k: int = 10):
-    """给指定用户返回 Top-K 推荐, 并附可核验的理由。"""
-    if user_id not in {u["user_id"] for u in DATA["users"]}:
+def recommend(user_id: str, k: int = Query(10, ge=1, le=50)):
+    """给指定用户返回 Top-K(只含未交互候选)，附可核验理由与缓存元信息。"""
+    svc = _ensure_service()
+    if user_id not in svc.user_index:
         raise HTTPException(404, "user not found")
-    ck = f"{user_id}:{k}"
-    if ck in ENGINE["cache"]:
-        return JSONResponse(ENGINE["cache"][ck])
-    i = int(user_id[1:]) - 1
-    S = ENGINE["rec"].score(R)
-    # 过滤掉该用户已经交互过的内容, 只保留未读候选
-    cand = [j for j in np.argsort(S[i])[::-1] if R[i, j] > 0][:k]
-    items = {it["item_id"]: it for it in DATA["items"]}
-    out = []
-    for j in cand:
-        it = items[f"i{j + 1:04d}"]
-        reason = f"与你关注方向相近的《{it['category']}》内容"
-        out.append({"item_id": it["item_id"], "title": it["title"],
-                    "category": it["category"], "score": round(float(S[i, j]), 4),
-                    "reason": ENGINE["llm"].explain(user_id, it["title"], reason)})
-    ENGINE["cache"][ck] = out
-    return JSONResponse(out)
+    items, tm = svc.recommend(user_id, k)
+    resp = JSONResponse(items)
+    resp.headers["X-Cache"] = "HIT" if tm["cache_hit"] else "MISS"
+    resp.headers["Server-Timing"] = (f"lookup;dur={tm['lookup_ms']:.6f}, "
+                                     f"rank;dur={tm['rank_ms']:.6f}, "
+                                     f"explain;dur={tm['explain_ms']:.6f}, "
+                                     f"total;dur={tm['total_ms']:.6f}")
+    return resp
+
+
+@app.get("/api/recommend/batch")
+def recommend_batch(user_ids: str = Query(..., description="逗号分隔的用户编号，如 u0001,u0002"),
+                    k: int = Query(10, ge=1, le=50)):
+    """批量推荐接口：一次请求返回多个用户的 Top-K。"""
+    svc = _ensure_service()
+    ids = [x.strip() for x in user_ids.split(",") if x.strip()]
+    if not ids:
+        raise HTTPException(400, "user_ids is empty")
+    if len(ids) > 200:
+        raise HTTPException(400, "too many users in one batch (max 200)")
+    missing = [uid for uid in ids if uid not in svc.user_index]
+    if missing:
+        raise HTTPException(404, f"user not found: {missing[:5]}")
+    results, tm = svc.recommend_batch(ids, k)
+    return {"count": len(results), "k": k, "results": results,
+            "timing": {k2: v for k2, v in tm.items() if k2 != "items"}}
 
 
 @app.get("/api/audit")
-def audit(limit: int = 20):
-    return ENGINE["audit"][-limit:]
+def audit(limit: int = Query(20, ge=1, le=200)):
+    with _AUDIT_LOCK:
+        return list(ENGINE["audit"][-limit:])
 
 
 @app.get("/api/stats")
 def stats():
+    svc = _ensure_service()
+    st = svc.stats()
+    with _AUDIT_LOCK:
+        n_audit = len(ENGINE["audit"])
     return {"users": N_U, "items": N_I, "interactions": len(DATA["inter"]),
             "llm_backend": ENGINE["llm"].backend, "llm_model": ENGINE["llm"].model,
-            "warm_sec": ENGINE.get("warm_sec"), "cache_size": len(ENGINE["cache"])}
+            "warm_sec": ENGINE.get("warm_sec"), "cache_size": st["cache"]["size"],
+            "cache": st["cache"], "warmup_stages_ms": st["warmup_stages_ms"],
+            "service_version": st["version"], "fresh_count": st["fresh_count"],
+            "precomputed_recommendations": st["precomputed_recommendations"],
+            "audit_count": n_audit}
 
 
 if __name__ == "__main__":

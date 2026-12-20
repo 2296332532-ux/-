@@ -21,31 +21,54 @@ def _onehot(y, n_cls):
 class LogisticRegression:
     """多分类逻辑回归(softmax)。
 
-    损失 = 交叉熵 + 0.5 * l2 * ||w||^2, 用全批量梯度下降优化。
+    损失 = 平均交叉熵 + 0.5 * l2 * ||w||^2, 用全批量梯度下降优化。
+
+    记 n 为样本数、P 为 softmax 输出、Y 为 one-hot 标签:
+      dL/dW = X^T (P - Y) / n + l2 * W
+      dL/db = mean(P - Y, axis=0)
+    基线代码对 W 用了 sum 梯度、对 b 用了 mean 梯度，两者相差 n 倍；
+    这里统一为平均交叉熵对应的梯度，同时记录每个 epoch 的损失/准确率，
+    供超参数实验画收敛曲线。
     """
 
     def __init__(self, lr=0.5, epochs=400, l2=0.01):
         self.lr, self.epochs, self.l2 = lr, epochs, l2
 
     def fit(self, X, y):
+        X = np.asarray(X, dtype=np.float64)
+        y = np.asarray(y)
         self.n_cls_ = int(y.max()) + 1
         n, d = X.shape
         self.w_ = np.zeros((d, self.n_cls_))
         self.b_ = np.zeros(self.n_cls_)
+        self.loss_curve_ = []
+        self.acc_curve_ = []
         Y = _onehot(y, self.n_cls_)
+
+        def _record(P):
+            eps = 1e-12
+            ce = -np.log(P[np.arange(n), y] + eps).mean()
+            loss = float(ce + 0.5 * self.l2 * np.sum(self.w_ ** 2))
+            acc = float((P.argmax(axis=1) == y).mean())
+            self.loss_curve_.append(loss)
+            self.acc_curve_.append(acc)
+
+        P = _softmax(X @ self.w_ + self.b_)
+        _record(P)
         for _ in range(self.epochs):
-            P = _softmax(X @ self.w_ + self.b_)
             err = P - Y
-            # 权重衰减项保证参数不会无限增长
-            self.w_ -= self.lr * (X.T @ err + self.l2 * self.w_)
+            # 与平均交叉熵损失对应的完整梯度；基线这里 W 少了 /n，而 b 用了 mean
+            self.w_ -= self.lr * (X.T @ err / n + self.l2 * self.w_)
             self.b_ -= self.lr * err.mean(axis=0)
+            P = _softmax(X @ self.w_ + self.b_)
+            _record(P)
         return self
 
     def predict(self, X):
-        return (X @ self.w_ + self.b_).argmax(axis=1)
+        return (np.asarray(X, dtype=np.float64) @ self.w_ + self.b_).argmax(axis=1)
 
     def predict_proba(self, X):
-        return _softmax(X @ self.w_ + self.b_)
+        return _softmax(np.asarray(X, dtype=np.float64) @ self.w_ + self.b_)
 
 
 class KNN:

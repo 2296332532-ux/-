@@ -40,7 +40,11 @@ def train_test_split(rows, test_ratio=0.2, seed=42):
 
 
 def build_text_matrix(texts):
-    """词袋 + 二元特征, 返回 X, y, vocab。"""
+    """字符词袋(unigram 计数)特征, 返回 X, y, vocab, labels。
+
+    注: 原注释写“词袋 + 二元特征”，但代码实际只统计单个汉字(unigram)出现次数，
+    没有字符 bigram；这里澄清注释以保持与实现一致，未改动基线特征口径。
+    """
     vocab = {w: i for i, w in enumerate(
         sorted({c for t in texts for c in t["text"]}))}
     X = np.zeros((len(texts), len(vocab)), dtype=np.float32)
