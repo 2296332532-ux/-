@@ -8,7 +8,7 @@
 ```powershell
 # 在 campus_llm_app 目录下；本机用 Anaconda Python 3.14 实测
 python -m pip install -r requirements.txt
-python -m pytest -q                      # 22 个测试，约 3 秒
+python -m pytest -q                      # 26 个测试，约 3 秒
 python app/main.py                       # http://127.0.0.1:8000
 ```
 
@@ -45,7 +45,7 @@ python scripts/exp2_socialmf.py           # 约 75s；5 划分 × alpha 扫描 +
 python scripts/exp3_llm_eval.py           # <1s；200/900 条评估 + 9 个故障注入
 python scripts/exp4_performance.py        # 约 15s；两个子进程分别测归档基线/当前优化版，原码副本一致性自检
 python scripts/exp5_explainability_audit.py
-python -m pytest -q                       # 22 项回归测试
+python -m pytest -q                       # 26 项回归测试（含 DeepSeek 已保存结果的离线回放）
 ```
 
 真实 DeepSeek 评估（可选，需自备密钥；默认 run_all 与离线演示不会调用网络/花钱）：
@@ -85,7 +85,7 @@ model seed=42、k=16、epochs=40、lr=0.01、lam=0.05、alpha=0.6、beta=0.6；�
 - `app/recommend_service.py`：批量预计算索引、可核验理由生成、有上限可失效缓存、发布内容 exploration 位。
 - `app/main.py`：候选过滤修正、发布入池、接口输出原理解释、Server-Timing/X-Cache、批量接口 `/api/recommend/batch`。
 - `app/static/index.html`：可核验理由与邻居 chips、审核原文证据高亮、来源/降级/尝试次数、全输出 HTML 转义、移动端基本适配。
-- `scripts/exp1..5_*.py`、`scripts/run_all_experiments.py`：全部离线实验与一键复现；`scripts/exp3_real_llm_eval.py`、`scripts/exp3_deepseek_noise_analysis.py`：真实 DeepSeek 评估/标签噪声分析；`scripts/diagnose_baseline_gap.py`：任务书基线差异诊断；`tests/`：22 项回归测试；`experiments/legacy_baseline/`：归档原码（只读对照，不参与生产）。
+- `scripts/exp1..5_*.py`、`scripts/run_all_experiments.py`：全部离线实验与一键复现；`scripts/exp3_real_llm_eval.py`、`scripts/exp3_deepseek_noise_analysis.py`：真实 DeepSeek 评估/标签噪声分析；`scripts/diagnose_baseline_gap.py`：任务书基线差异诊断；`tests/`：26 项回归测试（新增 `tests/test_saved_deepseek_results.py` 不联网回放 200 条真实结果/202 条原始返回/标签噪声分组）；`experiments/legacy_baseline/`：归档原码（只读对照，不参与生产）。
 
 ## 6. 诚实边界
 
@@ -94,5 +94,5 @@ model seed=42、k=16、epochs=40、lr=0.01、lam=0.05、alpha=0.6、beta=0.6；�
 - `SocialMF` 的冷启动提升来自“修正梯度 + 显式冷启动路由”的系统方案；冷启动只有 20 人/划分，指标波动较大，
   已用 5 个留出划分均值±标准差披露，不能把某一划分的个别命中差异当成显著优越。
 - 性能数字是本机一次基准运行的实测，受机器负载影响；脚本固定工作负载、线程数和采样轮次，原始样本已保存，重跑可能在小数位抖动。基线本来就有缓存，暖命中的速度不应算作本次优化收益。
-- Git：按学生要求**尚未做任何提交**；仅初始化本地仓库并设置本地 `user.name=PUDOU`、`user.email=2296332532@qq.com`。
-  任务书要求的“两人账号交错 ≥40 次提交”无法由一个人/AI 伪造，请两位同学后续用各自真实账号分阶段提交并如实填写分工。
+- Git：`main` 已推送到私有 GitHub 仓库 <https://github.com/2296332532-ux/-.git> 并跟踪 `origin/main`；提交历史按主题整理，后续按学生节奏继续分次提交。早期用于 review 的 22 次细粒度提交仅保存在本地分支 `backup/ai-22-commits`（未推送）。本机本地身份为 `PUDOU <2296332532@qq.com>`。
+  任务书要求的“两人账号交错 ≥40 次提交”仍无法由一个人/AI 伪造，第二账号的提交需真实队友完成或向老师确认处理方式，并如实填写分工。
