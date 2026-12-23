@@ -154,6 +154,18 @@ def stats():
             "audit_count": n_audit}
 
 
+@app.get("/api/health")
+def health():
+    """轻量健康检查：确认数据已加载、推荐索引已预热、当前 LLM 后端可见。"""
+    svc = _ensure_service()
+    st = svc.stats()
+    return {"status": "ok", "service": "campus-rec-moderation", "service_ready": True,
+            "users": N_U, "items": N_I, "interactions": len(DATA["inter"]),
+            "llm_backend": ENGINE["llm"].backend, "llm_model": ENGINE["llm"].model,
+            "warm_sec": ENGINE.get("warm_sec"), "cache_size": st["cache"]["size"],
+            "fresh_count": st["fresh_count"], "version": st["version"]}
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="127.0.0.1", port=8000)
