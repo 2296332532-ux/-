@@ -22,6 +22,7 @@ import numpy as np
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ml"))
 sys.path.insert(0, os.path.dirname(__file__))
@@ -42,6 +43,12 @@ app = FastAPI(title="Campus Rec & Moderation")
 app.mount("/static", StaticFiles(directory=os.path.join(BASE, "app", "static")), name="static")
 ENGINE = {"service": None, "llm": llm_client.LLMClient(), "audit": [], "warm_sec": None}
 _AUDIT_LOCK = threading.RLock()
+
+
+class BatchRecommendRequest(BaseModel):
+    user_ids: list[str] = Field(..., min_length=1, max_length=200,
+                                description="用户编号列表，最多 200 个")
+    k: int = Field(10, ge=1, le=50)
 
 
 def _ensure_service():
@@ -115,12 +122,7 @@ def recommend(user_id: str, k: int = Query(10, ge=1, le=50)):
     return resp
 
 
-@app.get("/api/recommend/batch")
-def recommend_batch(user_ids: str = Query(..., description="逗号分隔的用户编号，如 u0001,u0002"),
-                    k: int = Query(10, ge=1, le=50)):
-    """批量推荐接口：一次请求返回多个用户的 Top-K。"""
-    svc = _ensure_service()
-    ids = [x.strip() for x in user_ids.split(",") if x.strip()]
+def _batch_response(svc, ids, k):
     if not ids:
         raise HTTPException(400, "user_ids is empty")
     if len(ids) > 200:
@@ -131,6 +133,23 @@ def recommend_batch(user_ids: str = Query(..., description="逗号分隔的用�
     results, tm = svc.recommend_batch(ids, k)
     return {"count": len(results), "k": k, "results": results,
             "timing": {k2: v for k2, v in tm.items() if k2 != "items"}}
+
+
+@app.get("/api/recommend/batch")
+def recommend_batch(user_ids: str = Query(..., description="逗号分隔的用户编号，如 u0001,u0002"),
+                    k: int = Query(10, ge=1, le=50)):
+    """批量推荐接口（GET）：一次请求返回多个用户的 Top-K。"""
+    svc = _ensure_service()
+    ids = [x.strip() for x in user_ids.split(",") if x.strip()]
+    return _batch_response(svc, ids, k)
+
+
+@app.post("/api/recommend/batch")
+def recommend_batch_post(body: BatchRecommendRequest):
+    """批量推荐接口（JSON POST）：body 为 {"user_ids": [...], "k": 10}。"""
+    svc = _ensure_service()
+    ids = [str(x).strip() for x in body.user_ids if str(x).strip()]
+    return _batch_response(svc, ids, body.k)
 
 
 @app.get("/api/audit")
