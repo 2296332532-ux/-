@@ -1,0 +1,180 @@
+{
+  "files": {
+    "context.csv": {
+      "bytes": 120032,
+      "sha256": "67708ff7f4120ab428987fe3d02fad854794716631f2e0b43dbcf677c5cf4196"
+    },
+    "interactions.csv": {
+      "bytes": 279584,
+      "sha256": "86c6c97d1f36d96a02ba6bc39996f5c75fae86b569fe4a3b950b5ecccc2da360"
+    },
+    "items.csv": {
+      "bytes": 2466,
+      "sha256": "63cf5fabc55de74fe306e033009056f263b8550a2b540b8ad31dad13d4740bc0"
+    },
+    "social.csv": {
+      "bytes": 18366,
+      "sha256": "86d9cfbc2f4819fc5532a7779cef3a5369246e7dde2675358f1fdd34da958392"
+    },
+    "texts.csv": {
+      "bytes": 60110,
+      "sha256": "850f763e6ab38ba1f661aec85151ae0f9a98d7b53953feb1e50211d5163d1815"
+    },
+    "users.csv": {
+      "bytes": 11202,
+      "sha256": "993e92ec47922f6ab0e39e4cb3769000499f8d641f027276cb15776b470d5341"
+    }
+  },
+  "sizes": {
+    "users": 320,
+    "items": 60,
+    "interactions": 5290,
+    "texts": 900,
+    "social_edges": 971,
+    "context_rows": 5290,
+    "R_nonzero": 5290,
+    "R_density": 0.275521
+  },
+  "users": {
+    "dept_counts": {
+      "计算机学院": 96,
+      "外国语学院": 67,
+      "经管学院": 74,
+      "艺术学院": 83
+    },
+    "device_counts": {
+      "ios": 97,
+      "web": 126,
+      "android": 97
+    },
+    "group_counts": {
+      "0": 80,
+      "1": 80,
+      "2": 80,
+      "3": 80
+    },
+    "signup_day_min": 1,
+    "signup_day_max": 119
+  },
+  "items": {
+    "category_counts": {
+      "课程资料": 12,
+      "社团活动": 12,
+      "二手交易": 12,
+      "失物招领": 12,
+      "讲座信息": 12
+    },
+    "unique_titles": 60
+  },
+  "interactions": {
+    "is_noise_counts": {
+      "0": 5026,
+      "1": 264
+    },
+    "noise_rate": 0.0499,
+    "actions": {
+      "click": 3987,
+      "collect": 1303
+    },
+    "user_interaction_counts": {
+      "min": 0.0,
+      "max": 60.0,
+      "mean": 16.5312,
+      "median": 11.0,
+      "p25": 6.0,
+      "p75": 23.0,
+      "std": 13.979
+    },
+    "item_interaction_counts": {
+      "min": 61.0,
+      "max": 121.0,
+      "mean": 88.1667,
+      "median": 95.0,
+      "p25": 72.0,
+      "p75": 101.0,
+      "std": 16.2933
+    },
+    "users_zero_history": 1,
+    "users_lt3_history": 10,
+    "all_unique": true
+  },
+  "texts": {
+    "label_counts": {
+      "abuse": 170,
+      "ad": 190,
+      "normal": 400,
+      "privacy": 140
+    },
+    "label_source_counts": {
+      "groupA": 824,
+      "groupB": 76
+    },
+    "label_by_source": {
+      "abuse": {
+        "groupA": 153,
+        "groupB": 17
+      },
+      "ad": {
+        "groupA": 173,
+        "groupB": 17
+      },
+      "normal": {
+        "groupA": 369,
+        "groupB": 31
+      },
+      "privacy": {
+        "groupA": 129,
+        "groupB": 11
+      }
+    },
+    "char_length": {
+      "min": 10.0,
+      "max": 32.0,
+      "mean": 15.7256,
+      "median": 14.0,
+      "p25": 12.0,
+      "p75": 17.0,
+      "std": 4.8485
+    },
+    "unique_texts": 121
+  },
+  "social": {
+    "edges": 971,
+    "weight": {
+      "min": 0.3,
+      "max": 0.999,
+      "mean": 0.6459,
+      "median": 0.642,
+      "p25": 0.4615,
+      "p75": 0.823,
+      "std": 0.2045
+    },
+    "degree": {
+      "min": 1.0,
+      "max": 15.0,
+      "mean": 6.0687,
+      "median": 6.0,
+      "p25": 4.0,
+      "p75": 7.0,
+      "std": 2.1941
+    },
+    "users_with_degree0": 0,
+    "max_degree": 15
+  },
+  "context": {
+    "aligned_with_interactions_by_row": true,
+    "device_counts": {
+      "ios": 1799,
+      "android": 1445,
+      "web": 2046
+    },
+    "hour_min": 0,
+    "hour_max": 23,
+    "is_weekend_counts": {
+      "0": 3957,
+      "1": 1333
+    },
+    "note": "生成器里 context.is_weekend = int(hour >= 18)，实际表示晚间而非周末；保留原列不改数据。"
+  },
+  "data_generator_default_seed": 20260101
+}
