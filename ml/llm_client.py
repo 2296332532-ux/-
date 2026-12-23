@@ -22,7 +22,8 @@
   source           mock / 具体远端后端名 / offline_fallback
   degraded         True 表示模型调用或解析失败后走了离线规则降级
   attempts         本次审核实际调用模型的次数（含解析失败重试）
-  attempt_errors   仅在有失败尝试时存在，记录每次失败原因
+  attempt_errors   降级结果中记录导致降级的每次失败原因
+  recovered_errors 成功但经过重试时存在，记录被后续重试纠正的失败原因
 """
 import json
 import math
@@ -291,8 +292,12 @@ class LLMClient:
                      "evidence 必须是原文中的连续子串，不要加解释或 Markdown。"},
                 ]
                 continue
-            return self._result(text, obj["label"], obj["confidence"],
-                                obj["model_evidence"], self.backend, False, attempts, [])
+            out = self._result(text, obj["label"], obj["confidence"],
+                               obj["model_evidence"], self.backend, False, attempts, [])
+            if errors:
+                # 成功结果也保留被纠正的历史失败，方便审计模型首轮输出的问题
+                out["recovered_errors"] = list(errors)
+            return out
 
         # 离线降级：使用与 mock 相同的确定性规则与证据定位，明确标注来源与原因
         label = _rule_label(text)

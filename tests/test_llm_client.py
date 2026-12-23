@@ -50,6 +50,20 @@ def test_invalid_json_then_valid_retry():
     assert r["label"] == "ad" and r["degraded"] is False
     assert r["attempts"] == 2 and c.calls == 2
     assert r["source"] == "mock" and "attempt_errors" not in r
+    assert r["recovered_errors"][0].startswith("invalid_output:")
+    assert text[r["evidence_start"]:r["evidence_end"]] == r["evidence"] == "专业代写"
+
+
+def test_bad_evidence_then_valid_retry_records_recovered_error():
+    text = "专业代写，图书馆三楼自习包过，加微信详聊"
+    fake = json.dumps({"label": "ad", "confidence": 0.9, "evidence": "原文不存在的证据"}, ensure_ascii=False)
+    good = json.dumps({"label": "ad", "confidence": 0.9, "evidence": "加微信详聊"}, ensure_ascii=False)
+    c = LC.LLMClient(backend="mock", max_retries=2)
+    seq = iter([fake, good])
+    c._mock = lambda messages: next(seq)
+    r = c.moderate(text)
+    assert r["attempts"] == 2 and r["degraded"] is False and r["source"] == "mock"
+    assert len(r["recovered_errors"]) == 1 and "substring" in r["recovered_errors"][0]
     assert text[r["evidence_start"]:r["evidence_end"]] == r["evidence"] == "专业代写"
 
 
