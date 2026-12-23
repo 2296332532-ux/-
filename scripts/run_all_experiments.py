@@ -1,12 +1,13 @@
-"""一条命令依次重跑必做 1-5 的全部实验脚本并更新 reports/。"""
+"""一条命令依次重跑数据审计、必做 1-5 全部实验与已保存 DeepSeek 结果的离线分组分析。"""
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ["exp1_hyperparameters.py", "exp2_socialmf.py", "exp3_llm_eval.py",
-           "exp4_performance.py", "exp5_explainability_audit.py"]
+SCRIPTS = ["data_audit.py", "exp1_hyperparameters.py", "exp2_socialmf.py", "exp3_llm_eval.py",
+           "exp4_performance.py", "exp5_explainability_audit.py",
+           "exp3_deepseek_noise_analysis.py"]
 
 
 def main():
