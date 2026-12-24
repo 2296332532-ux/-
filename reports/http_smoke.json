@@ -1,0 +1,57 @@
+{
+  "all_passed": true,
+  "n_checks": 12,
+  "elapsed_sec": 0.722,
+  "base_url": "http://127.0.0.1:11305",
+  "checks": [
+    {
+      "check": "server_ready",
+      "passed": true
+    },
+    {
+      "check": "index_ok",
+      "passed": true
+    },
+    {
+      "check": "health_ok",
+      "passed": true
+    },
+    {
+      "check": "recommend_first_miss",
+      "passed": true
+    },
+    {
+      "check": "recommend_second_hit",
+      "passed": true
+    },
+    {
+      "check": "batch_get_ok",
+      "passed": true
+    },
+    {
+      "check": "batch_post_ok",
+      "passed": true
+    },
+    {
+      "check": "publish_normal_enters_pool",
+      "passed": true
+    },
+    {
+      "check": "new_item_visible_after_publish_cache_invalidated",
+      "passed": true
+    },
+    {
+      "check": "audit_label_filter",
+      "passed": true
+    },
+    {
+      "check": "publish_ad_blocked",
+      "passed": true
+    },
+    {
+      "check": "stats_cache_effective",
+      "passed": true
+    }
+  ],
+  "note": "Real local TCP HTTP via Uvicorn with the in-memory mock LLM; no external API calls."
+}
