@@ -153,9 +153,21 @@ def recommend_batch_post(body: BatchRecommendRequest):
 
 
 @app.get("/api/audit")
-def audit(limit: int = Query(20, ge=1, le=200)):
+def audit(limit: int = Query(20, ge=1, le=200),
+          label: str | None = Query(None, description="只看某一审核标签：normal/ad/abuse/privacy"),
+          source: str | None = Query(None, description="只看某一来源，如 mock/deepseek/offline_fallback")):
+    """返回最近审核记录；可按 label（大小写不敏感）与 source 过滤后再取最近 limit 条。"""
     with _AUDIT_LOCK:
-        return list(ENGINE["audit"][-limit:])
+        records = list(ENGINE["audit"])
+    if label is not None:
+        normalized = label.strip().lower()
+        if normalized not in llm_client.VALID_LABELS:
+            raise HTTPException(400, f"invalid label: {label!r}; expected one of {llm_client.VALID_LABELS}")
+        records = [r for r in records if r.get("label") == normalized]
+    if source:
+        wanted = source.strip().lower()
+        records = [r for r in records if str(r.get("source", "")).lower() == wanted]
+    return records[-limit:]
 
 
 @app.get("/api/stats")
