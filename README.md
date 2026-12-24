@@ -8,7 +8,7 @@
 ```powershell
 # 在 campus_llm_app 目录下；本机用 Anaconda Python 3.14 实测
 python -m pip install -r requirements.txt
-python -m pytest -q                      # 34 个测试，约 13 秒
+python -m pytest -q                      # 36 个测试，约 8–9 秒
 python app/main.py                       # http://127.0.0.1:8000
 ```
 
@@ -16,7 +16,7 @@ python app/main.py                       # http://127.0.0.1:8000
 修复候选过滤 bug 后推荐流会诚实显示为空；`u0320` 没有历史，会看到写明了全站热度依据的冷启动推荐。
 页面上可以：登录 → 发布内容（广告/辱骂/隐私会被拦截，正常内容通过后进入推荐流末尾“新发布探索位”）
 → 刷新推荐（每条有可核验邻居依据）→ 审核记录（原文中的证据片段 `<mark>` 高亮，显示来源/尝试次数/降级标记）。
-接口与答辩自查：[`docs/接口文档.md`](docs/接口文档.md)、[`docs/复现与答辩速查.md`](docs/复现与答辩速查.md)；健康检查 `GET /api/health`，批量推荐支持 `GET /api/recommend/batch?user_ids=...` 与 JSON `POST /api/recommend/batch`。
+接口与答辩自查：[`docs/接口文档.md`](docs/接口文档.md)、[`docs/复现与答辩速查.md`](docs/复现与答辩速查.md)、[`docs/数据字典.md`](docs/数据字典.md)；健康检查 `GET /api/health`，批量推荐支持 `GET /api/recommend/batch?user_ids=...` 与 JSON `POST /api/recommend/batch`，审核记录支持 `GET /api/audit?label=ad&source=mock` 过滤。
 
 > 已通过官方 OpenAI 兼容接口实测 **DeepSeek API**（请求 `deepseek-chat`，2026-12-20 前 200 条；API 响应 model 字段为 `deepseek-flash`）。
 > 离线 `mock` / `rule-mock-v1` 仍为默认后端，断网演示/单测全部使用 mock；dashscope/zhipu/local/ollama 未实测。API key 只从环境变量 `LLM_API_KEY` 读取，不写入仓库或报告。
@@ -48,7 +48,9 @@ python scripts/exp4_performance.py        # 约 15s；两个子进程分别测�
 python scripts/exp5_explainability_audit.py
 python scripts/data_audit.py              # 数据说明书：规模/长尾/噪声/哈希审计
 python scripts/exp3_deepseek_noise_analysis.py   # 只读回放 DeepSeek 标签噪声分组，不联网
-python -m pytest -q                       # 34 项回归测试（含 DeepSeek 已保存结果的离线回放）
+python scripts/verify_report_numbers.py   # 报告关键数字与原始输出 20 项交叉校验 → reports/consistency_check.json
+python scripts/smoke_http.py              # 启动临时 Uvicorn 走真实本地 HTTP 12 项冒烟 → reports/http_smoke.json
+python -m pytest -q                       # 36 项回归测试（含 DeepSeek 已保存结果的离线回放）
 ```
 
 真实 DeepSeek 评估（可选，需自备密钥；默认 run_all 与离线演示不会调用网络/花钱）：
@@ -75,6 +77,7 @@ model seed=42、k=16、epochs=40、lr=0.01、lam=0.05、alpha=0.6、beta=0.6；�
 | `task4_benchmark.json`、`task4_report.md`、`task4_samples.csv` | 任务 4 原始耗时样本与汇总、P50/P95 分解 |
 | `task5_explainability_audit.json`、`task5_report.md`、`ui_home.png`、`ui_after_publish.png`、`ui_runtime_check.json` | 任务 5 推荐解释逐条审计、真实浏览器渲染/交互验证 |
 | `data_audit.json`、`data_audit.md` | 数据说明书自动审计：规模、交互长尾、噪声标记、标签来源、社交图、D4 对齐、六份 CSV 的 SHA-256 |
+| `consistency_check.json`、`http_smoke.json` | 20 项报告数字一致性校验、12 项真实本地 Uvicorn HTTP 冒烟结果 |
 | `figures/task1_*.png`、`figures/task2_*.png` | 收敛/选择曲线、模型对比图 |
 | `bug_ledger.md`、`实验报告.md` | 不一致实现台账、完整实验报告 |
 | `supervised.*`、`cluster.*`、`recommend.*`、`llm.*` | 修复后 `ml/train.py --all` 的汇总输出（取代原基线报告；原报告快照在 experiments 下） |
@@ -89,7 +92,7 @@ model seed=42、k=16、epochs=40、lr=0.01、lam=0.05、alpha=0.6、beta=0.6；�
 - `app/recommend_service.py`：批量预计算索引、可核验理由生成、有上限可失效缓存、发布内容 exploration 位。
 - `app/main.py`：候选过滤修正、发布入池、接口输出原理解释、Server-Timing/X-Cache、批量接口 `/api/recommend/batch`。
 - `app/static/index.html`：可核验理由与邻居 chips、审核原文证据高亮、来源/降级/尝试次数、全输出 HTML 转义、移动端基本适配。
-- `scripts/exp1..5_*.py`、`scripts/run_all_experiments.py`、`scripts/data_audit.py`：全部离线实验、数据审计与一键复现；`scripts/exp3_real_llm_eval.py`、`scripts/exp3_deepseek_noise_analysis.py`：真实 DeepSeek 评估/标签噪声分析；`scripts/diagnose_baseline_gap.py`：任务书基线差异诊断；`tests/`：34 项回归测试（含 DeepSeek 已保存结果离线回放、health/POST批量接口、有界缓存淘汰、冷启动路由、数据哈希/确定性重生成、成功重试的 recovered_errors）；`experiments/legacy_baseline/`：归档原码（只读对照，不参与生产）。
+- `scripts/exp1..5_*.py`、`scripts/run_all_experiments.py`、`scripts/data_audit.py`、`scripts/verify_report_numbers.py`、`scripts/smoke_http.py`：全部离线实验、数据审计、数字一致性校验、本地 HTTP 冒烟与一键复现；`scripts/exp3_real_llm_eval.py`、`scripts/exp3_deepseek_noise_analysis.py`：真实 DeepSeek 评估/标签噪声分析；`scripts/diagnose_baseline_gap.py`：任务书基线差异诊断；`tests/`：36 项回归测试（含 DeepSeek 离线回放、health/POST批量/audit过滤、缓存淘汰、冷启动路由、数据哈希/确定性重生成、recovered_errors、UI键盘可访问性）；`experiments/legacy_baseline/`：归档原码（只读对照，不参与生产）。
 
 ## 6. 诚实边界
 
