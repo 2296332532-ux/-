@@ -1,0 +1,108 @@
+{
+  "all_passed": true,
+  "n_checks": 20,
+  "failed": [],
+  "checks": [
+    {
+      "name": "data_audit.sha256_matches_files",
+      "passed": true,
+      "detail": "['context.csv', 'interactions.csv', 'items.csv', 'social.csv', 'texts.csv', 'users.csv']"
+    },
+    {
+      "name": "data_audit.shape",
+      "passed": true,
+      "detail": "{'users': 320, 'items': 60, 'interactions': 5290, 'texts': 900, 'social_edges': 971, 'context_rows': 5290, 'R_nonzero': 5290, 'R_density': 0.275521}"
+    },
+    {
+      "name": "task1.lr_chosen_matches_csv",
+      "passed": true,
+      "detail": "{'lr': 0.05, 'l2': 0.001, 'cv_macro_f1': 0.908409}"
+    },
+    {
+      "name": "task1.lr_ties_count",
+      "passed": true,
+      "detail": "40"
+    },
+    {
+      "name": "task1.kmeans_argmax_matches",
+      "passed": true,
+      "detail": "{'chosen_k': 2, 'mean_sil': 0.143344}"
+    },
+    {
+      "name": "task2.main_split_csv_summary_equal",
+      "passed": true,
+      "detail": "['popularity', 'itemknn', 'mf', 'socialmf_legacy_bug', 'socialmf_fixed_a0.6', 'ensemble_smf_knn', 'cs_hybrid']"
+    },
+    {
+      "name": "task2.repro_values",
+      "passed": true,
+      "detail": "legacy .1422/.01 -> fixed .1959/.04"
+    },
+    {
+      "name": "task2.cs_hybrid_main_and_multi",
+      "passed": true,
+      "detail": "{'main_cold': '0.045', 'multi_cold': 0.048}"
+    },
+    {
+      "name": "task3.mock_metrics_equal_summary",
+      "passed": true,
+      "detail": "{'accuracy': 0.825, 'macro_f1': 0.8091, 'per_class': {'abuse': {'precision': 0.6667, 'recall': 0.7568, 'f1': 0.7089, 'support': 37}, 'ad': {'precision': 0.9143, 'recall': 0.7273, 'f1': 0.8101, 'support': 44}, 'normal': {'precision': 0.8269, 'recall': 0.9247, 'f1': 0.8731, 'support': 93}, 'privacy': {'precision': 1.0, 'recall': 0.7308, 'f1': 0.8444, 'support': 26}}}"
+    },
+    {
+      "name": "task3.mock_evidence_and_schema",
+      "passed": true,
+      "detail": "200"
+    },
+    {
+      "name": "task3.deepseek_metrics_equal_summary",
+      "passed": true,
+      "detail": "{'accuracy': 0.9, 'macro_f1': 0.8989, 'per_class': {'abuse': {'precision': 0.8333, 'recall': 0.9459, 'f1': 0.8861, 'support': 37}, 'ad': {'precision': 0.82, 'recall': 0.9318, 'f1': 0.8723, 'support': 44}, 'normal': {'precision': 0.9756, 'recall': 0.8602, 'f1': 0.9143, 'support': 93}, 'privacy': {'precision': 0.9231, 'recall': 0.9231, 'f1': 0.9231, 'support': 26}}}"
+    },
+    {
+      "name": "task3.deepseek_calls_usage_degraded",
+      "passed": true,
+      "detail": "{'prompt_tokens': 11897, 'completion_tokens': 4512, 'total_tokens': 16409, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 11897}"
+    },
+    {
+      "name": "task3.raw_count_matches_attempts",
+      "passed": true,
+      "detail": "202"
+    },
+    {
+      "name": "task3.template_semantic_metrics",
+      "passed": true,
+      "detail": "{'accuracy': 0.98, 'macro_f1': 0.9836}"
+    },
+    {
+      "name": "task3.label_noise_conflicts",
+      "passed": true,
+      "detail": "{'groupB': 16}"
+    },
+    {
+      "name": "task4.baseline_direct_cold_p95_recomputed",
+      "passed": true,
+      "detail": "{'n': 510, 'p95_ms': 0.39831}"
+    },
+    {
+      "name": "task4.optimized_direct_cold_p95_recomputed",
+      "passed": true,
+      "detail": "{'n': 510, 'p95_ms': 0.0016}"
+    },
+    {
+      "name": "task4.optimization_direction",
+      "passed": true,
+      "detail": "{'direct_p95_base': 0.39831, 'direct_p95_opt': 0.0016, 'speedup': 248.9}"
+    },
+    {
+      "name": "task5.no_failed_explanations",
+      "passed": true,
+      "detail": "3079"
+    },
+    {
+      "name": "task5.ui_static_checks",
+      "passed": true,
+      "detail": "{'has_html_escape_helper': True, 'renders_recommendation_reason': True, 'renders_verifiable_evidence_chips': True, 'highlights_audit_evidence_from_offsets': True, 'shows_degraded_source_attempts': True, 'escapes_dynamic_text_before_innerHTML': True}"
+    }
+  ],
+  "note": "Read-only cross-check of summary JSON/CSV/raw outputs; does not call the DeepSeek API."
+}
