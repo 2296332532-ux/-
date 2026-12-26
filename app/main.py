@@ -11,16 +11,17 @@
 * 审核结果带原文偏移 evidence_start/evidence_end, 重试与降级字段来自 llm_client。
 * 审核通过的用户发布内容真正进入推荐池（末尾探索位）并使缓存失效。
 """
+import csv
+import io
 import json
 import os
 import sys
 import threading
 import time
-import uuid
 
 import numpy as np
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -163,11 +164,7 @@ def recommend_batch_post(body: BatchRecommendRequest):
     return _batch_response(svc, ids, body.k)
 
 
-@app.get("/api/audit")
-def audit(limit: int = Query(20, ge=1, le=200),
-          label: str | None = Query(None, description="只看某一审核标签：normal/ad/abuse/privacy"),
-          source: str | None = Query(None, description="只看某一来源，如 mock/deepseek/offline_fallback")):
-    """返回最近审核记录；可按 label（大小写不敏感）与 source 过滤后再取最近 limit 条。"""
+def _filtered_audit(label, source):
     with _AUDIT_LOCK:
         records = list(ENGINE["audit"])
     if label is not None:
@@ -178,7 +175,38 @@ def audit(limit: int = Query(20, ge=1, le=200),
     if source:
         wanted = source.strip().lower()
         records = [r for r in records if str(r.get("source", "")).lower() == wanted]
+    return records
+
+
+@app.get("/api/audit")
+def audit(limit: int = Query(20, ge=1, le=200),
+          label: str | None = Query(None, description="只看某一审核标签：normal/ad/abuse/privacy"),
+          source: str | None = Query(None, description="只看某一来源，如 mock/deepseek/offline_fallback")):
+    """返回最近审核记录；可按 label（大小写不敏感）与 source 过滤后再取最近 limit 条。"""
+    records = _filtered_audit(label, source)
     return records[-limit:]
+
+
+@app.get("/api/audit/export")
+def audit_export(format: str = Query("jsonl", pattern="^(jsonl|csv)$"),
+                 label: str | None = Query(None), source: str | None = Query(None)):
+    """导出审核记录（当前内存中的全部匹配记录，不受 audit 默认 limit 限制）；支持 jsonl/csv。"""
+    records = _filtered_audit(label, source)
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    if format == "jsonl":
+        body = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records)
+        return Response(content=body, media_type="application/x-ndjson; charset=utf-8",
+                        headers={"Content-Disposition": f'attachment; filename="audit_export_{stamp}.jsonl"'})
+    fields = ["audit_id", "created_at", "user_id", "label", "confidence", "evidence",
+              "evidence_start", "evidence_end", "evidence_kind", "source", "degraded",
+              "attempts", "item_id", "text"]
+    buf = io.StringIO(newline="")
+    w = csv.DictWriter(buf, fieldnames=fields, extrasaction="ignore")
+    w.writeheader()
+    for r in records:
+        w.writerow({f: r.get(f, "") for f in fields})
+    return Response(content="\ufeff" + buf.getvalue(), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="audit_export_{stamp}.csv"'})
 
 
 @app.get("/api/stats")
