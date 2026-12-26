@@ -45,6 +45,17 @@ ENGINE = {"service": None, "llm": llm_client.LLMClient(), "audit": [], "warm_sec
 _AUDIT_LOCK = threading.RLock()
 
 
+@app.middleware("http")
+async def add_basic_security_headers(request, call_next):
+    """给所有响应加低风险安全头（不改变 API 行为；页面仍需内联脚本所以暂不启用严格 CSP）。"""
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    return response
+
+
 class BatchRecommendRequest(BaseModel):
     user_ids: list[str] = Field(..., min_length=1, max_length=200,
                                 description="用户编号列表，最多 200 个")
