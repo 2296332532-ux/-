@@ -82,6 +82,12 @@ td.orig{min-width:280px;line-height:1.8}
 
   <section>
     <h2>审核记录</h2>
+    <div class="row" style="margin-bottom:10px">
+      <select id="logFilter" aria-label="审核记录标签筛选" onchange="logs()">
+        <option value="">全部标签</option><option value="normal">normal</option><option value="ad">ad</option><option value="abuse">abuse</option><option value="privacy">privacy</option>
+      </select>
+      <span class="muted">显示最近 15 条，可按标签筛选</span>
+    </div>
     <div class="table-wrap">
     <table><thead><tr><th>原文（证据高亮）</th><th>标签</th><th>置信度</th><th>来源</th><th>证据片段</th></tr></thead>
     <tbody id="logs"></tbody></table>
@@ -154,7 +160,8 @@ async function rec(){
 }
 async function logs(){
   try{
-    const l=await api('/api/audit?limit=15');
+    const lf=$('#logFilter')?$('#logFilter').value:'';
+    const l=await api('/api/audit?limit=15'+(lf?'&label='+encodeURIComponent(lf):''));
     $('#logs').innerHTML=l.slice().reverse().map(x=>`<tr><td class="orig">${highlight(x.text,x.evidence_start,x.evidence_end,x.evidence)}</td><td>${tag(x.label)}</td><td>${Number(x.confidence).toFixed(2)}</td><td>${esc(x.source||'')}${x.degraded?'<br/><span class="tag degraded">离线降级</span>':''}<div class="small">尝试 ${esc(x.attempts)} 次</div></td><td class="evidence">「${esc(x.evidence)}」<div class="small">偏移 [${esc(x.evidence_start)}, ${esc(x.evidence_end)}) · ${esc(x.evidence_kind||'')}</div></td></tr>`).join('')||'<tr><td colspan="5" class="muted">暂无审核记录</td></tr>';
   }catch(e){$('#logs').innerHTML=`<tr><td colspan="5" class="muted">${esc(e.message)}</td></tr>`;}
 }

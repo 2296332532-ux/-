@@ -12,3 +12,12 @@ def test_keyboard_enter_and_aria_labels_present():
     assert HTML.count("event.key==='Enter'") == 2
     assert "login();}" in HTML and "publish();}" in HTML
     assert HTML.count('aria-live="polite"') >= 3
+
+
+def test_audit_log_label_filter_wired_to_api_query():
+    assert 'id="logFilter"' in HTML and 'aria-label="审核记录标签筛选"' in HTML
+    for opt in ['<option value="">全部标签</option>', '<option value="normal">normal</option>',
+                '<option value="ad">ad</option>', '<option value="abuse">abuse</option>',
+                '<option value="privacy">privacy</option>']:
+        assert opt in HTML
+    assert "encodeURIComponent(lf)" in HTML and "/api/audit?limit=15" in HTML
