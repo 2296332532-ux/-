@@ -131,6 +131,7 @@ class RecommendationService:
             base["reason"] = reason
             base["evidence"] = {"type": "popularity_fallback", "item_id": item["item_id"],
                                 "interaction_count": count, "user_history_size": int(len(history))}
+            base["rank_source"] = "popularity_fallback"
             return base
 
         contrib = self.R[i].astype(np.float64) * self.S_eff[:, j].astype(np.float64)
@@ -155,6 +156,7 @@ class RecommendationService:
                             "positive_neighbor_count": m,
                             "neighbors": neighbors,
                             "similarity_definition": "ItemKNN item-item cosine on training R; score = sum of contributions"}
+        base["rank_source"] = "itemknn_neighbors"
         return base
 
     # ---------- 发布内容进入推荐池 ----------

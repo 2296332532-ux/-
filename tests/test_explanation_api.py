@@ -68,9 +68,18 @@ def test_zero_history_uses_honest_popularity_fallback_and_full_history_returns_e
         j = int(x["item_id"][1:]) - 1
         assert x["evidence"]["interaction_count"] == int(m.R[:, j].sum())
         assert "全站热度" in x["reason"]
+        assert x["rank_source"] == "popularity_fallback"
     # u0001 已与全部 60 条交互：修复过滤后返回空列表，而不是把读完的内容再推一遍
     r2 = client.get("/api/recommend?user_id=u0001&k=5")
     assert r2.status_code == 200 and r2.json() == []
+
+
+def test_recommendation_results_always_carry_rank_source(client):
+    seen = client.get("/api/recommend?user_id=u0020&k=5").json()
+    assert len(seen) == 5 and all(x["rank_source"] == "itemknn_neighbors" for x in seen)
+    cached = client.get("/api/recommend?user_id=u0020&k=5")
+    assert cached.headers.get("x-cache") == "HIT"
+    assert all(x["rank_source"] == "itemknn_neighbors" for x in cached.json())
 
 
 def test_invalid_params_and_batch(client):
