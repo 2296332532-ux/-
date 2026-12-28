@@ -18,6 +18,7 @@ import os
 import sys
 import threading
 import time
+import uuid
 
 import numpy as np
 from fastapi import FastAPI, HTTPException, Query
@@ -48,8 +49,12 @@ _AUDIT_LOCK = threading.RLock()
 
 @app.middleware("http")
 async def add_basic_security_headers(request, call_next):
-    """给所有响应加低风险安全头（不改变 API 行为；页面仍需内联脚本所以暂不启用严格 CSP）。"""
+    """给所有响应加安全头与请求关联 ID（页面仍需内联脚本，暂未启用严格 CSP）。"""
+    incoming = request.headers.get("x-request-id", "").strip()
+    safe = incoming and len(incoming) <= 64 and all(c.isalnum() or c in "-_." for c in incoming)
+    request_id = incoming if safe else uuid.uuid4().hex
     response = await call_next(request)
+    response.headers["X-Request-ID"] = request_id
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("Referrer-Policy", "no-referrer")
