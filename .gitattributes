@@ -1,0 +1,4 @@
+# 统一文本为 LF，避免 Windows CRLF / Linux LF 造成数据哈希与测试差异
+* text=auto eol=lf
+*.png binary
+*.jpg binary

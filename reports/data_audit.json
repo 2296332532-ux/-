@@ -1,28 +1,28 @@
 {
   "files": {
     "context.csv": {
-      "bytes": 120032,
-      "sha256": "67708ff7f4120ab428987fe3d02fad854794716631f2e0b43dbcf677c5cf4196"
+      "bytes": 114741,
+      "sha256": "eee2f11e0178538128894830319dd27e4c487da53d31b02ea6c0eaa6d4e1fea5"
     },
     "interactions.csv": {
-      "bytes": 279584,
-      "sha256": "86c6c97d1f36d96a02ba6bc39996f5c75fae86b569fe4a3b950b5ecccc2da360"
+      "bytes": 274293,
+      "sha256": "fb8ef5148673cf38b99b1c41175ea1d11d35d34d044e17fac17fe4064dc8d0c5"
     },
     "items.csv": {
-      "bytes": 2466,
-      "sha256": "63cf5fabc55de74fe306e033009056f263b8550a2b540b8ad31dad13d4740bc0"
+      "bytes": 2405,
+      "sha256": "9621ed782d01e1c6b9997c147de29192dcfafb28aabd145d891bca7c558723c2"
     },
     "social.csv": {
-      "bytes": 18366,
-      "sha256": "86d9cfbc2f4819fc5532a7779cef3a5369246e7dde2675358f1fdd34da958392"
+      "bytes": 17394,
+      "sha256": "998f0ef86fec77301c3bbb0f4697982cec56633f6fa6283a128e850192a87643"
     },
     "texts.csv": {
-      "bytes": 60110,
-      "sha256": "850f763e6ab38ba1f661aec85151ae0f9a98d7b53953feb1e50211d5163d1815"
+      "bytes": 59209,
+      "sha256": "e12c3388f1b6e631ca9479a31b616b6dad3a85d5ac996c2202421e75608cb584"
     },
     "users.csv": {
-      "bytes": 11202,
-      "sha256": "993e92ec47922f6ab0e39e4cb3769000499f8d641f027276cb15776b470d5341"
+      "bytes": 10881,
+      "sha256": "4fcd10eefb8dc15cacf7d5476e025627ce8bd39a486a8f38d826248d6c01dd85"
     }
   },
   "sizes": {
