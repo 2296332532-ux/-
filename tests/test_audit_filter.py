@@ -23,3 +23,17 @@ def test_audit_filter_by_label_source_and_limit(client):
     assert client.get("/api/audit?label=spam").status_code == 400
     # 过滤不改变 audit 总数/原顺序
     assert client.get("/api/stats").json()["audit_count"] == 3
+
+
+def test_stats_reports_audit_counts_by_label_and_source(client):
+    s0 = client.get("/api/stats").json()
+    assert s0["audit_count"] == 0
+    assert s0["audit_label_counts"] == {"normal": 0, "ad": 0, "abuse": 0, "privacy": 0}
+    assert s0["audit_source_counts"] == {}
+    _publish(client, "低价出售考试答案，需要的私聊加微信")
+    _publish(client, "今晚七点图书馆三楼自习，有人一起吗？")
+    _publish(client, "图书馆三楼自习都不会，你脑子有问题吧")
+    s1 = client.get("/api/stats").json()
+    assert s1["audit_count"] == 3
+    assert s1["audit_label_counts"] == {"normal": 1, "ad": 1, "abuse": 1, "privacy": 0}
+    assert s1["audit_source_counts"] == {"mock": 3}

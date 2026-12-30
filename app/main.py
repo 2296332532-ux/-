@@ -219,14 +219,22 @@ def stats():
     svc = _ensure_service()
     st = svc.stats()
     with _AUDIT_LOCK:
-        n_audit = len(ENGINE["audit"])
+        audit_rows = list(ENGINE["audit"])
+    n_audit = len(audit_rows)
+    label_counts = {lab: sum(1 for r in audit_rows if r.get("label") == lab)
+                    for lab in llm_client.VALID_LABELS}
+    source_counts = {}
+    for r in audit_rows:
+        src = str(r.get("source", "unknown"))
+        source_counts[src] = source_counts.get(src, 0) + 1
     return {"users": N_U, "items": N_I, "interactions": len(DATA["inter"]),
             "llm_backend": ENGINE["llm"].backend, "llm_model": ENGINE["llm"].model,
             "warm_sec": ENGINE.get("warm_sec"), "cache_size": st["cache"]["size"],
             "cache": st["cache"], "warmup_stages_ms": st["warmup_stages_ms"],
             "service_version": st["version"], "fresh_count": st["fresh_count"],
             "precomputed_recommendations": st["precomputed_recommendations"],
-            "audit_count": n_audit}
+            "audit_count": n_audit, "audit_label_counts": label_counts,
+            "audit_source_counts": source_counts}
 
 
 @app.get("/api/health")
