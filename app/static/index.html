@@ -86,6 +86,8 @@ td.orig{min-width:280px;line-height:1.8}
       <select id="logFilter" aria-label="审核记录标签筛选" onchange="logs()">
         <option value="">全部标签</option><option value="normal">normal</option><option value="ad">ad</option><option value="abuse">abuse</option><option value="privacy">privacy</option>
       </select>
+      <button type="button" onclick="exportAudit('csv')">导出 CSV</button>
+      <button type="button" onclick="exportAudit('jsonl')">导出 JSONL</button>
       <span class="muted">显示最近 15 条，可按标签筛选</span>
     </div>
     <div class="table-wrap">
@@ -164,6 +166,10 @@ async function logs(){
     const l=await api('/api/audit?limit=15'+(lf?'&label='+encodeURIComponent(lf):''));
     $('#logs').innerHTML=l.slice().reverse().map(x=>`<tr><td class="orig">${highlight(x.text,x.evidence_start,x.evidence_end,x.evidence)}</td><td>${tag(x.label)}</td><td>${Number(x.confidence).toFixed(2)}</td><td>${esc(x.source||'')}${x.degraded?'<br/><span class="tag degraded">离线降级</span>':''}<div class="small">尝试 ${esc(x.attempts)} 次</div></td><td class="evidence">「${esc(x.evidence)}」<div class="small">偏移 [${esc(x.evidence_start)}, ${esc(x.evidence_end)}) · ${esc(x.evidence_kind||'')}</div></td></tr>`).join('')||'<tr><td colspan="5" class="muted">暂无审核记录</td></tr>';
   }catch(e){$('#logs').innerHTML=`<tr><td colspan="5" class="muted">${esc(e.message)}</td></tr>`;}
+}
+function exportAudit(fmt){
+  const lf=$('#logFilter')?$('#logFilter').value:'';
+  window.location.href='/api/audit/export?format='+encodeURIComponent(fmt)+(lf?'&label='+encodeURIComponent(lf):'');
 }
 stats();logs();rec();setInterval(stats,15000);
 </script>

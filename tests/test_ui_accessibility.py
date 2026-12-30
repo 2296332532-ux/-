@@ -21,3 +21,10 @@ def test_audit_log_label_filter_wired_to_api_query():
                 '<option value="privacy">privacy</option>']:
         assert opt in HTML
     assert "encodeURIComponent(lf)" in HTML and "/api/audit?limit=15" in HTML
+
+
+def test_audit_export_buttons_honor_current_label_filter():
+    assert "exportAudit('csv')" in HTML and "exportAudit('jsonl')" in HTML
+    assert "function exportAudit(fmt)" in HTML
+    assert "/api/audit/export?format=" in HTML and "encodeURIComponent(fmt)" in HTML
+    assert "&label='+encodeURIComponent(lf)" in HTML
